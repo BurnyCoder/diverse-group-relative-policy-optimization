@@ -6,6 +6,9 @@ Global: every number in README.md is produced by these modules from the saved ou
 would silently corrupt the README. Run: `uv run --with pytest --with matplotlib pytest tests -q`.
 """
 
+import csv  # stdlib reader for the committed per-step training logs
+import json  # stdlib reader for the committed summary.json
+
 import pytest  # pytest provides fixtures, approx() and raises()
 
 from conftest import REPO_ROOT  # absolute repo root, defined once in conftest.py
@@ -118,6 +121,17 @@ def test_summary_counts_match_rows(runs):
         expected = sum(1 for row in run["rows"] if row[column] > 0)
         assert summary["runs"][name]["steps_any_correct"] == expected
         assert summary["runs"][name]["n_steps"] == 50
+
+
+def test_committed_csvs_match_committed_summary():
+    # The committed CSVs and summary.json must agree, so a stale results/ folder fails the tests.
+    results = REPO_ROOT / "results" / "pilot_50_steps"
+    summary = json.loads((results / "summary.json").read_text(encoding="utf-8"))
+    for name, column in summarize.CORRECTNESS_COLUMN.items():
+        with open(results / f"{name}_training_log.csv", newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))  # one dict per training step, values as strings
+        assert len(rows) == summary["runs"][name]["n_steps"] == 50
+        assert sum(float(row[column]) > 0 for row in rows) == summary["runs"][name]["steps_any_correct"]
 
 
 def test_splice_only_touches_marked_block():

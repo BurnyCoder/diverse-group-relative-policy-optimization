@@ -66,6 +66,8 @@ def paired_bootstrap(diffs: list, n_boot: int = 10_000, seed: int = 0) -> tuple:
 def correct_completions(run: str, value: float) -> int:
     """Number of exact-match-correct completions (out of GROUP_SIZE) behind one logged step value.
 
+    TRL logs each reward function's mean over the step's completions (pinned source, line 533:
+    https://github.com/huggingface/trl/blob/e95f9fb74a3c3647b86f251b7e230ec51c64b72b/trl/trainer/grpo_trainer.py#L533).
     GRPO: value = 2.0*k/8, so k = 4*value exactly.
     DGRPO: value = (2.0*k + 0.5*B)/8 with summed bonus B in [0, k), so 4*value = k + B/4 and
     floor(4*value) = k whenever B < 4 (always true for k <= 4). The 1e-9 absorbs float rounding.
