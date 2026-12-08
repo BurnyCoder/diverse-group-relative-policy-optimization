@@ -1,0 +1,161 @@
+{
+  "runs": {
+    "grpo": {
+      "n_steps": 50,
+      "wall_clock": "08:36",
+      "steps_any_correct": 20,
+      "steps_any_correct_ci95": [
+        0.27608389730256544,
+        0.5381856225241063
+      ],
+      "correct_completions": 36,
+      "completions": 400,
+      "correct_le_digit_answers_all_steps": true,
+      "total_reward": {
+        "mean": -0.049885,
+        "sd": 0.4837189146791423
+      },
+      "bonus_per_completion_on_correct_steps": 0.0,
+      "any_correct": {
+        "mean": 0.4,
+        "sd": 0.4948716593053935
+      },
+      "correct": {
+        "mean": 0.72,
+        "sd": 1.2783918469255482
+      },
+      "format_reward": {
+        "mean": -0.229885,
+        "sd": 0.2408651681640454
+      },
+      "completion_length": {
+        "mean": 247.495,
+        "sd": 77.89031468962608
+      },
+      "kl": {
+        "mean": 0.00276634,
+        "sd": 0.004719988497089061
+      },
+      "steps_fired": {
+        "xmlcount_reward_func": 50,
+        "soft_format_reward_func": 0,
+        "strict_format_reward_func": 0,
+        "int_reward_func": 21,
+        "correctness_reward_func": 20
+      }
+    },
+    "dgrpo": {
+      "n_steps": 50,
+      "wall_clock": "08:18",
+      "steps_any_correct": 19,
+      "steps_any_correct_ci95": [
+        0.2586278931019359,
+        0.5184955306900701
+      ],
+      "correct_completions": 42,
+      "completions": 400,
+      "correct_le_digit_answers_all_steps": true,
+      "total_reward": {
+        "mean": 0.017211240000000003,
+        "sd": 0.5486837074511965
+      },
+      "bonus_per_completion_on_correct_steps": 0.022963789473684194,
+      "any_correct": {
+        "mean": 0.38,
+        "sd": 0.49031435147801467
+      },
+      "correct": {
+        "mean": 0.84,
+        "sd": 1.4757910365879952
+      },
+      "format_reward": {
+        "mean": -0.201515,
+        "sd": 0.2349332890005421
+      },
+      "completion_length": {
+        "mean": 246.17,
+        "sd": 78.8893962249344
+      },
+      "kl": {
+        "mean": 0.00237472,
+        "sd": 0.002757714478420454
+      },
+      "steps_fired": {
+        "xmlcount_reward_func": 50,
+        "soft_format_reward_func": 0,
+        "strict_format_reward_func": 0,
+        "int_reward_func": 19,
+        "dgrpo_reward_func": 19
+      }
+    }
+  },
+  "environment": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "gpu_memory_gb": "39.557",
+    "unsloth": "2025.3.18",
+    "transformers": "4.49.0",
+    "vllm": "0.8.1",
+    "torch": "2.6.0+cu124",
+    "cuda_toolkit": "12.4",
+    "wandb": "0.19.8",
+    "base_model_vllm": "unsloth/qwen2.5-3b-instruct-unsloth-bnb-4bit",
+    "trainable_parameters": "119,734,272",
+    "num_examples": "50",
+    "run_date": "2025-03-23",
+    "trl_commit": "e95f9fb74a3c3647b86f251b7e230ec51c64b72b",
+    "trl": "0.15.0.dev0"
+  },
+  "paired_difference": {
+    "any_correct": {
+      "mean": -0.02,
+      "ci95": [
+        -0.14,
+        0.1
+      ]
+    },
+    "correct": {
+      "mean": 0.12,
+      "ci95": [
+        -0.22,
+        0.46
+      ]
+    },
+    "format_reward": {
+      "mean": 0.028370000000000003,
+      "ci95": [
+        -0.007317499999999996,
+        0.0643225
+      ]
+    },
+    "completion_length": {
+      "mean": -1.325,
+      "ci95": [
+        -9.59,
+        7.3925
+      ]
+    },
+    "kl": {
+      "mean": -0.00039162,
+      "ci95": [
+        -0.00199934,
+        0.0008806799999999999
+      ]
+    }
+  },
+  "identical_leading_steps": 2,
+  "samples": {
+    "n": 50,
+    "exact_match": 4,
+    "last_number_match": 41,
+    "format_regex": {
+      "soft": {
+        "as_written": 0,
+        "with_dotall": 48
+      },
+      "strict": {
+        "as_written": 0,
+        "with_dotall": 1
+      }
+    }
+  }
+}
