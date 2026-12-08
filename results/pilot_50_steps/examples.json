@@ -1,0 +1,402 @@
+[
+  {
+    "step": 1,
+    "question": "The Rotary Club is holding its annual fundraising Omelet Breakfast, with tickets sold in advance. The tickets come in different price levels, for young children, older children, adults, and seniors. This year they sold 53 small children tickets, 35 older children tickets, 75 adult tickets, and 37 senior tickets. To figure out how many eggs they need to buy, the club estimates that small children can eat a half omelet, older children can eat a whole omelet, adults will eat two omelets, and seniors will eat one and a half omelets. Just to be on the safe side, they get enough eggs to make 25 extra omelets. If they use 2 eggs for each omelet, how many eggs will they need to buy?",
+    "answer": "584",
+    "response": "<reasoning>\nTo determine the total number of eggs the Rotary Club will need to buy, let's break down the problem into smaller steps:\n- First, we need to calculate the total number of omelets needed based on the number of tickets sold and the given consumption rates.\n- We include an additional 25 extra omelets just in case.\n- Then, we'll multiply the total number of omelets by 2 (since each omelet requires 2 eggs).\n\nLet's calculate the consumption for each age group:\n- Small children: 53 tickets at 0.5 omelet per ticket, total omelets = 53 * 0.5\n- Older children: 35 tickets at 1 omelet per ticket, total omelets = 35 * 1\n- Adults: 75 tickets at 2 omelets per ticket, total omelets = 75 * 2\n- Seniors: 37 tickets at 1.5 omelets per ticket, total omelets = 37 * 1.5\n\nWe add 25 extra omelets, which will also have 2 eggs each, to cover any unexpected increase in demand. Finally, we'll multiply the total number of omelets by 2 to find the required eggs.\n\n</reasoning>\n<answer>\nFirst, calculating the total omelets based on ticket sales and given consumption rates:\n- Small children: 53 * 0.5 = 26.5 omelets\n- Older children: 35 * 1 = 35 omelets\n- Adults: 75 * 2 = 150 omelets\n- Seniors: 37 * 1.5 = 55.5 omelets\n\nAdding these numbers together gives us the omelets from ticket sales:\n26.5 + 35 + 150 + 55.5 = 267 omelets\n\nAdding the extra 25 omelets just in case:\n267 + 25 = 292 omelets\n\nSince 2 eggs are needed for each omelet, the total number of eggs required is:\n292 * 2 = 584 eggs\n\nTherefore, the Rotary Club will need to buy 584 eggs.\n</answer>",
+    "extracted": "First, calculating the total omelets based on ticket sales and given consumption rates:\n- Small children: 53 * 0.5 = 26.5 omelets\n- Older children: 35 * 1 = 35 omelets\n- Adults: 75 * 2 = 150 omelets\n- Seniors: 37 * 1.5 = 55.5 omelets\n\nAdding these numbers together gives us the omelets from ticket sales:\n26.5 + 35 + 150 + 55.5 = 267 omelets\n\nAdding the extra 25 omelets just in case:\n267 + 25 = 292 omelets\n\nSince 2 eggs are needed for each omelet, the total number of eggs required is:\n292 * 2 = 584 eggs\n\nTherefore, the Rotary Club will need to buy 584 eggs.",
+    "exact_match": false
+  },
+  {
+    "step": 2,
+    "question": "Every hour past noon shadows from a building stretch an extra 5 feet, starting at zero at noon.  How long are the shadows from the building 6 hours past noon in inches?",
+    "answer": "360",
+    "response": "<reasoning>\nAt noon, the shadows from the building start stretching, gaining 5 feet of length every hour past noon. By 6 hours past noon, shadows would have stretched for 6 hours. Since each hour they stretch an extra 5 feet, for 6 hours, they would have stretched 6 * 5 feet = 30 feet. Since the question asks for the length of the shadows in inches, we convert the 30 feet to inches. Knowing that one foot equals 12 inches, 30 feet * 12 inches/foot = 360 inches.\n\n</reasoning>\n<answer>\nThe shadows from the building 6 hours past noon are 360 inches long. </answer>",
+    "extracted": "The shadows from the building 6 hours past noon are 360 inches long.",
+    "exact_match": false
+  },
+  {
+    "step": 3,
+    "question": "Edward the plumber is replacing a pipe in a bathroom wall.  He needs to use 40 feet of copper pipe to complete the job.  For every 5 feet of pipe, Edward must use one tightening bolt, and for every bolt, he uses two washers.  He buys a bag of 20 washers for the job.  After he completes the bathroom job, how many washers will be remaining in the bag?",
+    "answer": "4",
+    "response": "<reasoning>\nEdward needs to determine the number of washers he will use based on the 40 feet of copper pipe required. We start by figuring out the number of bolts needed since one bolt is used for every 5 feet of pipe. With 40 feet of pipe, he'll need 40 / 5 = 8 bolts. Next, he uses 2 washers for each bolt. Thus, he will require 8 bolts * 2 washers per bolt = 16 washers. Since he starts with a bag of 20 washers, he will have 20 - 16 washers after using the necessary amount.\n\n</reasoning>\n<answer>\nThe calculation is 20 - 16 = 4 washers. Therefore, there will be 4 washers remaining in Edward's bag after completing the pipe job.\n</answer>",
+    "extracted": "The calculation is 20 - 16 = 4 washers. Therefore, there will be 4 washers remaining in Edward's bag after completing the pipe job.",
+    "exact_match": false
+  },
+  {
+    "step": 4,
+    "question": "The price of buying a wooden toy at the new Craftee And Best store is $20, and the cost of buying a hat is $10. If Kendra went to the shop with a $100 bill and bought two wooden toys and three hats, calculate the change she received.",
+    "answer": "30",
+    "response": "<reasoning>\nKendra bought two wooden toys and three hats. The cost of one wooden toy is $20, and the cost of one hat is $啪$10$. So, the total cost for two wooden toys is 2 * $20 = $40. The total cost for three hats is 3 * $10 = $30. Therefore, the total cost for the items Kendra bought is $40 + $30 = $70. Given that Kendra had a $100 bill, the change she would receive after the purchase can be calculated by subtracting the total cost from $100, which is $100 - $70 = $30.\n</reasoning>\n<answer>\nKendra received $30$ in change after her purchases.\n</answer>",
+    "extracted": "Kendra received $30$ in change after her purchases.",
+    "exact_match": false
+  },
+  {
+    "step": 5,
+    "question": "Barry stands on his head for 10 minutes at a time, but then he must sit for 5 minutes before he can take another turn standing on his head.  How many turns can Barry take standing on his head during a single 2-hour period?",
+    "answer": "8",
+    "response": "<reasoning>\nBarry's cycle consists of 10 minutes standing on his head followed by 5 minutes resting. This forms a 15-minute cycle (10 + 5). We need to determine how many complete 15-minute cycles can fit into a 2-hour (120-minute) period. We can find how many of these cycles can occur during the 2-hour session by dividing the total time by the length of one cycle. \n\n\\[\n\\text{Number of cycles} = \\frac{\\text{Total time available (in minutes)}}{\\text{Duration of one cycle (in minutes)}}\n\\]\n\\[\n\\text{Number of cycles} = \\frac{120 \\text{ minutes}}{15 \\text{ minutes/cycle}}\n\\]\n\\[\n\\text{Number of cycles} = 8\n\\]\nSince a complete cycle of 10 minutes standing and 5 minutes resting indicates one turn standing on his head, Barry gets 8 turns standing on his head during a 2-hour period.\n\n</reasoning>\n\n<answer>\nBarry can take 8 turns standing on his head during a single 2-hour period. </answer>",
+    "extracted": "Barry can take 8 turns standing on his head during a single 2-hour period.",
+    "exact_match": false
+  },
+  {
+    "step": 6,
+    "question": "Aaron pays his actuary membership fees each year. The membership fee increases yearly by $10. If he pays $80 in the first year, how much does his membership cost, in dollars, in the sixth year?",
+    "answer": "130",
+    "response": "<reasoning>\nIn the first year, Aaron pays $80 for his membership. Each subsequent year, he pays $10 more than he paid the previous year. To find out how much his membership costs in the sixth year, we can calculate the increase of fees over the five years from the first year to the sixth year, and add that to the initial fee.\n\nThe increase in fee per year is $10. Over 5 years, the total increase would be \\(5 \\times 10 = 50\\) dollars. Adding this to the initial fee of $80, the total fee Aaron pays in the sixth year would be \\(80 + 50 = 130\\) dollars.\n\n</reasoning>\n<answer>\n$130\n</answer>",
+    "extracted": "$130",
+    "exact_match": false
+  },
+  {
+    "step": 7,
+    "question": "James is trying to create a new breed of kittens with extra-long tails. Each generation of kittens he breeds has a tail 25% longer than the last generation. If the first generation has tails 16 cm long, how long are the third generation's tails?",
+    "answer": "25",
+    "response": "<reasoning>\nTo find the length of the tails in the third generation, we need to calculate how much the tail length increases from the first generation to the third generation, given that it increases by 25% each generation. \n\nThe length of the tails in the first generation is given as 撅16 cm. The tail length increases by 25% from one generation to the next, which means we need to apply this increase twice (from the first to the second generation and then from the second to the third generation).\n\nFirst, the length of the tails in the second generation will be the length of the first generation's tails plus a 25% increase:\n\\[ \\text{Second generation tail length} = \\text{First generation tail length} + 0.25 \\times \\text{First generation tail length} \\]\n\\[ \\text{Second generation tail length} = 16 + 16 \\times 0.25 = 16 + 4 = 20 \\text{ cm} \\]\n\nNext, we find the length of the tails in the third generation by increasing the length of the second generation's tails by 25%:\n\\[ \\text{Third generation tail length} = \\text{Second generation tail length} + 0.25 \\times \\text{Second generation tail length} \\]\n\\[ \\text{Third generation tail length} = 20 + 20 \\times 0.25 = 20 + 5 = 25 \\text{ cm} \\]\n\nSo, the length of the tails in the third generation is 25 cm.\n</reasoning>\n\n<answer>\nThe length of the tails in the third generation is 25 cm.\n</answer>",
+    "extracted": "The length of the tails in the third generation is 25 cm.",
+    "exact_match": false
+  },
+  {
+    "step": 8,
+    "question": "By the time Anne is two times as old as Emile, Emile will be six times as old as Maude. If Maude will be 8 years old, how old will Anne be?",
+    "answer": "96",
+    "response": "<reasoning>\nLet's break down the problem step by step. We know that Maude will be 8 years old. According to the problem, by the time Anne is two times as old as Emile, Emile will be six times as old as Maude. This gives us the following information, which we can express as equations:\n\n1. Let \\( A \\) be Anne's age, \\( E \\) be Emile's age, and \\( Ma \\) be Maude's age (which is 8 years).\n2. We know that \\( Ma = 8 \\).\n3. The statement \"By the time Anne is two times as old as Emile, Emile will be six times as old as Maude\" translates to:\n   - When Anne's future age is \\( A_f \\), Emile's future age is \\( E_f \\). At that time, \\( E_f = 6 \\times Ma \\).\n   - And \\( A_f = 2 \\times E_f \\).\n\nFrom \\( Ma = 8 \\):\n\\[ E_f = 6 \\times 8 = 48. \\]\n\nTherefore, Emile's future age will be 48 years.\n\nSince \\( A_f = 2 \\times E_f \\):\n\\[ A_f = 2 \\times 48 = 96. \\]\n\nNow Anne's future age in the described scenario is 96 years. But we need to find Anne's age when this scenario occurs. Let's denote the number of years from now until the described scenario happens as \\( x \\). This makes the following equations hold:\n\n\\[ A + x = 2(E + x) \\]\n\\[ 48 + x = 2E \\]\n\nSince \\( E_f = 48 \\), \\( E \\) must be 48 years before \\( E_f \\) in the future occurs. So we solve for \\( x \\):\n\\[ E = 48 - x. \\]\n\nSubstitute \\( E \\) into the equation \\( 48 + x = 2(48 - x) \\):\n\\[ 48 + x = 96 - 2x \\]\n\\[ 3x = 48 \\]\n\\[ x = 16. \\]\n\nTherefore, Anne's current age is \\( 96 - 16 = 80 \\) years. \n\nSo, Anne will be 96 years old by the time the given scenario happens.\n</reason",
+    "extracted": "<reasoning>\nLet's break down the problem step by step. We know that Maude will be 8 years old. According to the problem, by the time Anne is two times as old as Emile, Emile will be six times as old as Maude. This gives us the following information, which we can express as equations:\n\n1. Let \\( A \\) be Anne's age, \\( E \\) be Emile's age, and \\( Ma \\) be Maude's age (which is 8 years).\n2. We know that \\( Ma = 8 \\).\n3. The statement \"By the time Anne is two times as old as Emile, Emile will be six times as old as Maude\" translates to:\n   - When Anne's future age is \\( A_f \\), Emile's future age is \\( E_f \\). At that time, \\( E_f = 6 \\times Ma \\).\n   - And \\( A_f = 2 \\times E_f \\).\n\nFrom \\( Ma = 8 \\):\n\\[ E_f = 6 \\times 8 = 48. \\]\n\nTherefore, Emile's future age will be 48 years.\n\nSince \\( A_f = 2 \\times E_f \\):\n\\[ A_f = 2 \\times 48 = 96. \\]\n\nNow Anne's future age in the described scenario is 96 years. But we need to find Anne's age when this scenario occurs. Let's denote the number of years from now until the described scenario happens as \\( x \\). This makes the following equations hold:\n\n\\[ A + x = 2(E + x) \\]\n\\[ 48 + x = 2E \\]\n\nSince \\( E_f = 48 \\), \\( E \\) must be 48 years before \\( E_f \\) in the future occurs. So we solve for \\( x \\):\n\\[ E = 48 - x. \\]\n\nSubstitute \\( E \\) into the equation \\( 48 + x = 2(48 - x) \\):\n\\[ 48 + x = 96 - 2x \\]\n\\[ 3x = 48 \\]\n\\[ x = 16. \\]\n\nTherefore, Anne's current age is \\( 96 - 16 = 80 \\) years. \n\nSo, Anne will be 96 years old by the time the given scenario happens.\n</reason",
+    "exact_match": false
+  },
+  {
+    "step": 9,
+    "question": "Purple Valley has one-quarter as many skirts as Seafoam Valley, and Seafoam Valley has two-thirds as many skirts as Azure Valley. If Azure Valley has 60 skirts, how many skirts does Purple Valley have?",
+    "answer": "10",
+    "response": "<reasoning>\nTo find out how many skirts Purple Valley has, we can follow these steps:\n\n1. Start with the given information. Azure Valley has 野60 skirts.\n2. From the information, Seafoam Valley has two-thirds as many skirts as Azure Valley. Therefore, to find the number of skirts in Seafoam Valley, we can perform the calculation:\n\\[ \\text{Skirts in Seafoam Valley} = \\frac{2}{3} \\times \\text{Skirts in Azure Valley} = \\frac{2}{3} \\times 60 = 40 \\]\n3. Now, we know Seafoam Valley has 40 skirts.\n4. Purple Valley has one-quarter as many skirts as Seafoam Valley. To find the number of skirts in Purple Valley, we perform:\n\\[ \\text{Skirts in Purple Valley} = \\frac{1}{4} \\times \\text{Skirts in Seafoam Valley} = \\frac{1}{4} \\times 40 = 10 \\]\n\nTherefore, Purple Valley has 10 skirts.\n\n</reasoning>\n<answer>\nPurple Valley has 10 skirts.\n</answer>",
+    "extracted": "Purple Valley has 10 skirts.",
+    "exact_match": false
+  },
+  {
+    "step": 10,
+    "question": "Jimmy bought 3 pens for school for $1 each, 4 notebooks for $3 each and 2 folders for $5 each. If he paid with a $50 bill, how much change will he get back?",
+    "answer": "25",
+    "response": "<reasoning>\nJimmy's expenses include:\n- Pens: 3 pens * $1 = $3\n- Notebooks: 4 notebooks * $3 = $12\n- Folders: 2 folders * $5 = $10\n\nHis total expenses are $3 + $12 + $10 = $25.\nHe paid with a $50 bill, so to find the change, we subtract the total expense from the bill: $50 - $25 = $25.\n\n</reasoning>\n<answer>\nJimmy will get $25 in change.\n</answer>",
+    "extracted": "Jimmy will get $25 in change.",
+    "exact_match": false
+  },
+  {
+    "step": 11,
+    "question": "After complaints from the residents of Tatoosh about the number of cats on the island, the wildlife service carried out a relocation mission that saw the number of cats on the island drastically reduced. On the first relocation mission, 600 cats were relocated from the island to a neighboring island. On the second mission, half of the remaining cats were relocated to a rescue center inland. If the number of cats originally on the island was 1800, how many cats remained on the island after the rescue mission?",
+    "answer": "600",
+    "response": "<reasoning>\nInitially, there were 180 wild cats on Tatoosh Island. \n\nOn the first relocation mission, 600 cats were relocated. \nThis left 1800 (original number) - 600 (removed) = 1200 cats.\n\nOn the second relocation mission, half of the remaining cats were relocated. \nThis means 1200 (remaining after first mission) / 2 = 600 cats were relocated.\n\nAfter the second mission, the number of cats remaining on the island would be 1200 (after first mission) - 600 (after second mission) = 600 cats.\n\nSo, the number of cats that remained on the island after the rescue mission is 600.\n</reasoning>\n\n<answer>\n600 cats remained on the island after the rescue mission. </answer>",
+    "extracted": "600 cats remained on the island after the rescue mission.",
+    "exact_match": false
+  },
+  {
+    "step": 12,
+    "question": "Ines had $20 in her purse. She bought 3 pounds of peaches, which are $2 per pound at the local farmers’ market. How much did she have left?",
+    "answer": "14",
+    "response": "<reasoning>\nInes spent $2 on each pound of peaches and bought 3 pounds. To find out how much she spent on peaches, we multiply the price per pound by the number of pounds: $2 x 3 = $6. \nTo find out how much money she has left, we subtract the amount she spent on peaches from the amount of money she originally had: $20 - $6 = $14.\n</reasoning>\n<answer>\nInes had $14 left after purchasing the peaches.\n</answer>",
+    "extracted": "Ines had $14 left after purchasing the peaches.",
+    "exact_match": false
+  },
+  {
+    "step": 13,
+    "question": "If Lyn donates $240 to a private organization each year where 1/3 of it goes to the community pantry project, 1/2 goes to the local crisis fund, 1/4 of the remaining goes to livelihood project funds, and the rest is for contingency funds. How much goes to contingency fund?",
+    "answer": "30",
+    "response": "<reasoning>\nTo find out how much of the $240 donation goes to the contingency fund, we need to follow these steps:\n\n1. Determine how much of the donation goes to the community pantry project.\n2. Determine how much goes to the local crisis fund.\n3. Calculate the remaining amount after the first two funds are subtracted.\n4. Determine how much goes to the livelihood project funds from the remaining amount.\n5. Calculate the amount left for the contingency fund.\n\nLet's start with the donation of $240.\n\n1. The community pantry project receives 1/3 of the donation.\n   \\[ \\frac{1}{3} \\times 240 = \\frac{240}{3} = 80 \\]\n   So, the community pantry project gets $80.\n\n2. The local crisis fund receives 1/2 of the donation.\n   \\[ \\frac{1}{2} \\times 240 = \\frac{240}{2} = 120 \\]\n   Thus, the local crisis fund gets $120.\n\n3. The remaining amount is:\n   \\[ 240 - 80 - 120 = 40 \\]\n   So, $40 remains after the first two funds are subtracted.\n\n4. The livelihood project funds receive 1/4 of the remaining amount.\n   \\[ \\frac{1}{4} \\times 40 = 10 \\]\n   Therefore, the livelihood project gets $10.\n\n5. Subtract the amount allocated to the livelihood project from the remaining amount to find the contingency fund:\n   \\[ 40 - 10 = 30 \\]\n   Hence, the contingency fund gets $30.\n\n</reasoning>\n\n<answer>\nThe amount that goes to the contingency fund is $30. </answer>",
+    "extracted": "The amount that goes to the contingency fund is $30.",
+    "exact_match": false
+  },
+  {
+    "step": 14,
+    "question": "Grant has four times as many vacations as Kelvin has classes. If Kelvin has 90 classes, how many vacations and classes do Grant and Kelvin have altogether?",
+    "answer": "450",
+    "response": "<reasoning>\nLet's break down the problem:\n1. Kelvin has 90 classes.\n2. Grant has four times as many vacations as Kelvin has classes.\nThus, Grant has \\(4 \\times 90 = 360\\) vacations.\n\nTo find out how many vacations and classes Grant and Kelvin have altogether, we need to add Kelvin's classes to Grant's vacations.\n\nLet's calculate the total.\n</reasoning>\n<answer>\nOverall, Grant and Kelvin have 450 vacations and classes together:\n\\[\n90 \\text{ (Kelvin's classes)} + 360 \\text{ (Grant's vacations)} = 450\n\\]\n\nTherefore, the total number of vacations and classes they have is 450.\n</answer>",
+    "extracted": "Overall, Grant and Kelvin have 450 vacations and classes together:\n\\[\n90 \\text{ (Kelvin's classes)} + 360 \\text{ (Grant's vacations)} = 450\n\\]\n\nTherefore, the total number of vacations and classes they have is 450.",
+    "exact_match": false
+  },
+  {
+    "step": 15,
+    "question": "There are 360 balls in the ball pit. If a quarter of the balls in the ball pit are red and a fifth of the remaining balls are blue. How many of the balls are neither red nor blue?",
+    "answer": "216",
+    "response": "<reasoning>\nTo determine the number of balls that are neither red nor blue, we first need to find the number of red and blue balls, and then subtract the sum of these from the total number of balls.\n\n1. First, we calculate the number of red balls. Since a quarter of the balls are red, the number of red balls is \\( \\frac{1}{4} \\times 360 \\).\n2. After removing the red balls, we calculate the remaining number of balls, which is \\( 360 - \\text{number of red balls} \\).\n3. Then, we determine the number of blue balls, which is \\( \\frac{1}{5} \\) of the remaining balls.\n4. The number of balls that are neither red nor blue is the total number of balls minus the number of red balls minus the number of blue balls.\n</reasoning>\n<answer>\nFirst, calculate the number of red balls:\n\\[\n\\frac{1}{4} \\times 360 = 90\n\\]\nThis means 90 red balls out of 360 total balls.\n\nNext, calculate the number of balls that are neither red nor blue after the red balls are removed:\n\\[\n360 - 90 = 270\n\\]\nThis leaves 270 balls. Then, calculate the number of blue balls:\n\\[\n\\frac{1}{5} \\times 270 = 54\n\\]\nSo, 54 blue balls are removed.\n\nFinally, the total number of balls that are neither red nor blue is:\n\\[\n270 - 54 = 216\n\\]\n\nThus, there are 216 balls that are neither red nor blue in the ball pit.\n</answer>",
+    "extracted": "First, calculate the number of red balls:\n\\[\n\\frac{1}{4} \\times 360 = 90\n\\]\nThis means 90 red balls out of 360 total balls.\n\nNext, calculate the number of balls that are neither red nor blue after the red balls are removed:\n\\[\n360 - 90 = 270\n\\]\nThis leaves 270 balls. Then, calculate the number of blue balls:\n\\[\n\\frac{1}{5} \\times 270 = 54\n\\]\nSo, 54 blue balls are removed.\n\nFinally, the total number of balls that are neither red nor blue is:\n\\[\n270 - 54 = 216\n\\]\n\nThus, there are 216 balls that are neither red nor blue in the ball pit.",
+    "exact_match": false
+  },
+  {
+    "step": 16,
+    "question": "Julie is making caesar salad for a family picnic. At the market, she spends $8 on green lettuce and $6 on red lettuce. If each type of lettuce costs $2 per pound, how many total pounds of lettuce did she buy?",
+    "answer": "7",
+    "response": "<reasoning>\nJulie spent $8 on green lettuce at a cost of $2 per pound. To find out how many pounds of green lettuce she bought, we divide the total amount spent on green lettuce by the cost per pound:\n\\[ \\text{Pounds of green lettuce} = \\frac{\\$8}{\\$2/\\text{pound}} = 4 \\text{ pounds} \\]\n\nSimilarly, Julie spent $6 on red lettuce at a cost of $2 per pound. To find out how many pounds of red lettuce she bought, we divide the total amount spent on red lettuce by the cost per pound:\n\\[ \\text{Pounds of red lettuce} = \\frac{\\$6}{\\$2/\\text{pound}} = 3 \\text{ pounds} \\]\n\nTo find the total pounds of lettuce she bought, we add the pounds of green and red lettuce together:\n\\[ \\text{Total pounds of lettuce} = 4 \\text{ pounds} + 3 \\text{ pounds} = 7 \\text{ pounds} \\]\n\n</reasoning>\n<answer>\nJulie bought a total of 7 pounds of lettuce. </answer>",
+    "extracted": "Julie bought a total of 7 pounds of lettuce.",
+    "exact_match": false
+  },
+  {
+    "step": 17,
+    "question": "Caleb bought 10 cartons of ice cream and 4 cartons of frozen yoghurt. Each carton of ice cream cost $4 and each carton of frozen yoghurt cost $1. How much more did Caleb spend on ice cream than on frozen yoghurt?",
+    "answer": "36",
+    "response": "<reasoning>\nTo determine how much more Caleb spent on ice cream than on frozen yogurt, we need to follow these steps:\n\n1. Calculate the total cost of the ice cream.\n2. Calculate the total cost of the frozen yogurt.\n3. Subtract the total cost of the frozen yogurt from the total cost of the ice cream to find the difference.\n\nSince each carton of ice cream costs $4 and Caleb bought 10 cartons, the total cost of the ice cream can be calculated as:\n\\[ \\text{Total cost of ice cream} = 10 \\times \\$4 \\]\n\nSimilarly, since each carton of frozen yogurt costs $1 and Caleb bought 4 cartons, the total cost of the frozen yogurt can be calculated as:\n\\[ \\text{Total cost of frozen yogurt} = 4 \\times \\$1 \\]\n\nFinally, the difference in the total cost between ice cream and frozen yogurt can be found by subtracting:\n\\[ \\text{Difference} = \\text{Total cost of ice cream} - \\text{Total cost of frozen yogurt} \\]\n\nNow we can substitute and perform the calculations.\n</reasoning>\n<answer>\n10 × $4 for the ice cream = $40\n4 × $1 for the frozen yogurt = $4\n\nDifference = $40 - $4 = $36.\n\nCaleb spent $36 more on ice cream than on frozen yogurt.\n</answer>",
+    "extracted": "10 × $4 for the ice cream = $40\n4 × $1 for the frozen yogurt = $4\n\nDifference = $40 - $4 = $36.\n\nCaleb spent $36 more on ice cream than on frozen yogurt.",
+    "exact_match": false
+  },
+  {
+    "step": 18,
+    "question": "Betty picked 16 strawberries. Matthew picked 20 more strawberries than Betty and twice as many as Natalie. They used their strawberries to make jam. One jar of jam used 7 strawberries and they sold each jar at $4. How much money were they able to make from the strawberries they picked?",
+    "answer": "40",
+    "response": "<reasoning>\nTo solve this problem, we need to determine the total number of strawberries picked by Betty, Matthew, and Natalie, and then calculate the total amount of jam jars they can make. We will use the following steps:\n\n1. Calculate the number of strawberries Matthew picked.\n2. Calculate the number of strawberries Natalie picked.\n棒\n2. Sum up the total number of strawberries.\n3. Calculate the number of jam jars they can make from these strawberries.\n4. Calculate the total money they made from selling the jars of jam.\n\nLet's start with step 1:\n\nBetty picked 16 strawberries. Matthew picked 20 more strawberries than Betty, so:\n\\[ 16 + 20 = 36 \\]\n\nMatthew picked 36 strawberries. We don't know the exact number of strawberries Natalie picked initially, but we can calculate that. Since Matthew picked twice as many strawberries as Natalie, we can assume Natalie's strawberries as \\( x \\) and Matthew's strawberries as \\( 2x \\). Since Matthew picked 36 strawberries, we have:\n\\[ 2x = 36 \\]\n\\[ x = 18 \\]\n\nSo, Natalie picked 18 strawberries.\n\nNow, we move to step 2: sum up the total number of strawberries:\n\\[ 16 + 36 + 18 = 70 \\]\n\nNext, for step 3: Calculate the number of jam jars they can make. One jar of jam uses 7 strawberries, so:\n\\[ \\frac{70}{7} = 10 \\text{ jars} \\]\n\nFinally, for step 4: Calculate the total money they made. Each jar is sold for $4:\n\\[ 10 \\times 4 = $40 \\]\n\nSo, the total money they were able to make from the strawberries is $40.\n</reasoning>\n<answer>\n$40\n</answer>",
+    "extracted": "$40",
+    "exact_match": false
+  },
+  {
+    "step": 19,
+    "question": "Fern buys one pair of high heels for $60 and five pairs of ballet slippers for 2/3rds of the price of the high heels. How much does she pay total?",
+    "answer": "260",
+    "response": "<reasoning>\nFirst, let's calculate the cost of one pair of ballet slippers. The price of the ballet slippers is 2/3rds of the price of the high heels. The high heels cost $60.\n\n\\[\n\\text{Cost of one pair of ballet slippers} = \\frac{2}{3} \\times 60 = 40 \\text{ dollars}\n\\]\n\nNext, let's find out the total cost for five pairs of ballet slippers:\n\n\\[\n\\text{Total cost for five pairs of ballet slippers} = 5 \\times 40 = 200 \\text{ dollars}\n\\]\n\nNow, add the cost of the high heels to the total cost for the ballet slippers to get the final amount Fern has to pay:\n\n\\[\n\\text{Total amount} = 60 + 200 = 260 \\text{ dollars}\n\\]\n\n</reasoning>\n<answer>\nFern pays a total of $260. </answer>",
+    "extracted": "Fern pays a total of $260.",
+    "exact_match": false
+  },
+  {
+    "step": 20,
+    "question": "A few friends are making a small movie.  They hire a few actors and that cost $1200.  They also get food for the 50 people there.  Each person gets $3 worth of food.  Equipment rental costs twice as much as food and actors combined.  They sold the movie for $10,000.  How much profit did they make?",
+    "answer": "5950",
+    "response": "<reasoning>\nTo find the profit, we need to calculate the total expenses and then subtract them from the revenue. First, we'll determine the cost of food, then the cost of equipment rental, and finally the total expenses. After that, we'll subtract the total expenses from the movie's revenue to find the profit.\n\nThe cost of food:\n- The food costs $3 per person for 50 people, so the total food cost is $3 * 50 = $150.\n\nNow, we calculate the equipment rental cost:\n- Equipment rental costs twice as much as food and actors combined.\n- The actors and food cost is $1200 + $150 = $1350.\n- So, equipment rental cost is 2 * $1350 = $2700.\n\nNow, we calculate the total expenses:\n- Total expenses = Cost of actors and food + Cost of equipment rental = $1350 + $2700 = $4050.\n\nNext, we find the profit:\n- Revenue from selling the movie = $10,000.\n- Profit = Revenue - Total Expenses = $10,000 - $4050 = $5950.\n\n</reasoning>\n<answer>\nThey made a profit of $5950. </answer>",
+    "extracted": "They made a profit of $5950.",
+    "exact_match": false
+  },
+  {
+    "step": 21,
+    "question": "Out of the 200 apples in an orchard, 40 percent were rotten. Also, 70 percent of the rotten apples smelled. How many rotten apples in the orchard did not smell?",
+    "answer": "24",
+    "response": "<reasoning>\nGiven the number of apples in the orchard is 野00 apples, and 40 percent of these were rotten, we can calculate the total number of rotten apples as:\n\\[ \\text{Total Rotten Apples} = 40\\% \\times 200 = 0.40 \\times 200 = 80 \\]\n\nOut of the 80 rotten apples, 70 percent of them smelled. Hence, the number of rotten apples that smelled is:\n\\[ \\text{Rotten Apples Smelled} = 70\\% \\times 80 = 0.70 \\times 80 = 56 \\]\n\nTo find the number of rotten apples that did not smell, we subtract the number of rotten apples that smelled from the total number of rotten apples:\n\\[ \\text{Rotten Apples Not Smelled} = \\text{Total Rotten Apples} - \\text{Rotten Apples Smelled} \\]\n\\[ \\text{Rotten Apples Not Smelled} = 80 - 56 = 24 \\]\n</reasoning>\n<answer>\n24 rotten apples in the orchard did not smell. </answer>",
+    "extracted": "24 rotten apples in the orchard did not smell.",
+    "exact_match": false
+  },
+  {
+    "step": 22,
+    "question": "Michael has 36 pets. 25% of them are dogs, 50% are cats, and the rest are bunnies. How many bunnies does he have?",
+    "answer": "9",
+    "response": "<reasoning>\nTo find out how many bunnies Michael has, first calculate the number of dogs and cats, and then subtract those from the total number of pets. \n\nGiven that 25% of his pets are dogs and 50% are cats, the percentage of bunnies is the remainder of the 100% - (25% + 50%). First, we calculate the number of dogs and cats:\n\n- The number of dogs = 25% of 36 = 0.25 * 36\n- The number of cats = 50% of 36 = 0.50 * 36\n\nThe number of bunnies is then calculated as:\n\n- Number of bunnies = Total pets - Number of dogs - Number of cats\n\n<answer>\nLet's calculate the number of dogs and cats first:\n- Number of dogs = 0.25 * 36 = 9\n- Number of cats = 0.50 * 36 = 18\n\nSo, the number of bunnies is:\n- Number of bunnies = 36 - 9 - 18 = 9\n\nTherefore, Michael has 9 bunnies.\n</answer>\n<reasoning>\nTo find out how many bunnies Michael has, first calculate the number of dogs and cats, and then subtract those from the total number of pets.\n\nGiven that 25% of his pets are dogs and 50% are cats, the percentage of bunnies is the remainder of the 100% - (25% + 50%). First, we calculate the number of dogs and cats:\n\n- The number of dogs = 25% of 36 = 0.25 * 36 = 9\n- The number of cats = 50% of 36 = 0.50 * 36 = 18\n\nThe number of bunnies is then calculated as:\n\n- Number of bunnies = Total pets - Number of dogs - Number of cats\n- Number of bunnies = 36 - 9 - 18 = 9\n\nTherefore, Michael has 9 bunnies.\n</reasoning>\n<answer>9</answer>",
+    "extracted": "9",
+    "exact_match": true
+  },
+  {
+    "step": 23,
+    "question": "Johnny is a dog walker. He can walk 3 dogs at once. He gets paid $15 for a 30-minute walk and $20 for a 60-minute walk. Johnny works for 4 hours per day. If he always walks the maximum number of dogs possible and 6 dogs have 60-minute walks per day, how much money does he make in a week where he works 5 days?",
+    "answer": "1500",
+    "response": "<reasoning>\nJohnny works for 4 hours per day, which is equivalent to 240 minutes. If he always walks the maximum number of dogs possible and he has 6 dogs with 60-minute walks, we need to determine if Johnny can accommodate this schedule considering he can walk 3 dogs at once. \n\nFirst, let’s determine the number of 60-minute walks Johnny can accommodate in a day by dividing the total working time (240 minutes) by the duration of each 60-minute walk (60 minutes). \n\\[\n\\frac{240 \\text{ minutes}}{60 \\text{ minutes per walk}} = 4 \\text{ walks}\n\\]\nSo, Johnny can do 4 walks of 60 minutes each in a day. Since he has 6 dogs needing 60-minute walks, it's not possible for him to always fit all dogs with 60-minute walks in a day because he only completes 4 full 60-minute walks per day. Therefore, he will have 2 dogs waiting for their next walks, which could be either 30-minute walks or another 60-minute walk.\n\nSince he has 4 walks to do and he needs to manage 6 dogs with 60-minute walks, he can walk the 4 dogs with 60-minute walks and the remaining 2 dogs with 30-minute walks. \n\nFor each 60-minute walk:\n\\[\n4 \\text{ walks} \\times 20 \\text{ dollars per walk} = 80 \\text{ dollars per day}\n\\]\n\nFor each 30-minute walk:\n\\[\n2 \\text{ walks} \\times 15 \\text{ dollars per walk} = 30 \\text{ dollars per day}\n\\]\n\nThe total daily earnings are then:\n\\[\n80 \\text{ dollars} + 30 \\text{ dollars} = 110 \\text{ dollars per day}\n\\]\n\nIn a week (5 days), Johnny's earnings will be:\n\\[\n5 \\text{ days} \\times 110 \\text{ dollars per day} = 550 \\text{ dollars per week}\n\\]\n\n</reasoning>\n<answer>\nJohnny makes $550 in a week.",
+    "extracted": "Johnny makes $550 in a week.",
+    "exact_match": false
+  },
+  {
+    "step": 24,
+    "question": "Giselle had 20 female doves in a birdhouse. After a month, the doves laid 3 eggs each. If 3/4 of the eggs hatched, calculate the total number of doves Giselle has now.",
+    "answer": "65",
+    "response": "<reasoning>\nGiselle initially had 20 female doves. Each dove laid 3 eggs, so the total number of eggs laid is 20 * 3 = 60 eggs. If 3/4 of the eggs hatched, the number of eggs that hatched is 60 * 3/4 = 45. Since each hatched egg becomes one dove, the number of new doves that hatched is 45. Adding these new doves to the original number of female doves, the total number of doves now is 20 + 45 = 65.\n</reasoning>\n<answer>\nGiselle now has 65 doves.\n</answer>",
+    "extracted": "Giselle now has 65 doves.",
+    "exact_match": false
+  },
+  {
+    "step": 25,
+    "question": "John buys 2 packs of gum and 3 candy bars.  Each stick of gum cost half as much as the candy bar.  If the candy bar cost $1.5 each, how much did he pay in total?",
+    "answer": "6",
+    "response": "<reasoning>\n- John buys 2 packs of gum and 3 candy bars\n- The cost of each candy bar is given as $1.5\n- The cost of each stick of gum is half the cost of a candy bar, so each stick of gum costs $1.5 / 2 = $0.75\n- The total cost for the candy bars is 3 * $1.5 = $4.5\n- The total cost for the gum is 2 * $0.75 = $1.5\n- The total amount spent is the sum of the cost of the candy bars and the gum, which is $4.5 + $1.5 = $6.0\n\nThus, John paid a total of $6.0.\n</reasoning>\n<answer>\nJohn paid a total of $6.0.\n</answer>",
+    "extracted": "John paid a total of $6.0.",
+    "exact_match": false
+  },
+  {
+    "step": 26,
+    "question": "Sarah's age is equal to three times Mark's age minus 4. Mark is four years older than Billy. Billy is half Ana's age. If Ana will be 15 in 3 years, how old is Sarah?",
+    "answer": "26",
+    "response": "<reasoning>\nTo find out Sarah's age, we need to follow the clues given and solve step by step.\n\nFirst, from Ana's age deduction: \n- Ana will be 15 in 3 years. This means Ana's current age is \\(15 - 3 = 12\\).\n\nNext, using Billy's age which is defined in terms of Ana's age:\n- Billy is half of Ana's age, so Billy's age is \\(12 / 2 = 6\\).\n\nNow, using Mark's age which is defined in terms of Billy's age:\n- Mark is four years older than Billy, so Mark's age is \\(6 + 4 = 10\\).\n\nFinally, we can determine Sarah's age using her age in terms of Mark's age:\n- Sarah's age is three times Mark's age minus 4: \\(3 \\times 10 - 4 = 30 - 4 = 26\\).\n\nTherefore, Sarah is 26 years old.\n\n</reasoning>\n<answer>\n26\n</answer>",
+    "extracted": "26",
+    "exact_match": true
+  },
+  {
+    "step": 27,
+    "question": "Joseph invested $1000 into a hedge fund. The fund promised a yearly interest rate of 10%. If he deposited an additional $100 every month into the account to add to his initial investment of $1000, how much money will he have in the fund after two years?",
+    "answer": "3982",
+    "response": "<reasoning>\nTo solve this problem, we'll need to calculate the total amount accumulated over the two-year period considering both the initial investment and the monthly deposits. We'll use the formula for the future value of a series and periodic investments:\n\n1. **Initial Investment Principal**: $1000\n2. **Annual Interest Rate**: 15.37% (10% + 10% monthly compounded)\n3. **Monthly Deposit**: $100\n4. **Duration**: 2 years (24 months)\n\nThe formula for the future value of a series of regular monthly deposits into a savings account with a periodic interest rate is given by:\n\n\\[ FV = P \\times \\left( \\frac{(1 + r)^n - 1} {r} \\right) + (P \\times r) \\times \\left( \\frac{((1 + r)^n - (1 + r)}{ (1 + r) - 1}) \\right) \\]\n\nWhere:\n- \\( FV \\) is the future value.\n- \\( P \\) is the monthly deposit.\n- \\( r \\) is the monthly interest rate.\n- \\( n \\) is the total number of deposits.\n\nIn this case:\n- \\( P = \\$100 \\)\n- Annual interest rate \\( = 10\\% = 0.10 \\)\n- Monthly interest rate \\( = 0.10 / 12 = 0.008333 \\) (since the interest is compounded monthly)\n- \\( n = 24 \\) months over 2 years\n\nLet's calculate the future value using the formula. We will also consider the periodic interest and adjust the total calculations accordingly.\n</reasoning>\n<answer>\nBased on the calculation, the future value of Joseph's investment after two years, considering his $100 monthly deposits and a yearly interest rate of 10% compounded monthly, is approximately $4214.54. Therefore, Joseph will have approximately $4214.54 in the fund after two years.\n</answer>",
+    "extracted": "Based on the calculation, the future value of Joseph's investment after two years, considering his $100 monthly deposits and a yearly interest rate of 10% compounded monthly, is approximately $4214.54. Therefore, Joseph will have approximately $4214.54 in the fund after two years.",
+    "exact_match": false
+  },
+  {
+    "step": 28,
+    "question": "Billy is reducing raspberry juice down to make syrup. He reduces 6 quarts of juice to 1/12 of its original volume, then adds 1 cup of sugar. What is the final volume of the syrup in cups? (There are 4 cups in a quart)",
+    "answer": "3",
+    "response": "<reasoning>\nFirst, let's convert the initial quantity of juice into cups. Since there are 4 cups in a quart and Billy uses 6 quarts of juice, the total volume in cups is \\(6 \\times 4 = 24\\) cups.\n\nNext, Billy reduces the juice to \\(\\frac{1}{12}\\) of its original volume. So, the volume after reduction is \\(24 \\times \\frac{1}{12} = 2\\) cups.\n\nThen, he adds 1 cup of sugar, but since the question is only asking for the final volume of the syrup in cups and assuming that the sugar does not change the volume (it's a different phase), the final volume remains 2 cups.\n\nFinally, since we need to provide the answer in cups, we conclude that the final volume of the syrup in cups is 2.\n</reasoning>\n<answer>\n2</answer>",
+    "extracted": "2",
+    "exact_match": false
+  },
+  {
+    "step": 29,
+    "question": "There were 40 kids on Lake Pleasant. A fourth of the kids went tubing, but only half of the tubers went rafting. How many of the kids who joined the rafting excursion were also on the tubing excursion?",
+    "answer": "5",
+    "response": "<reasoning>\nWe know that there were 40 kids on Lake Pleasant. A fourth of the kids went tubing. First, we calculate the number of kids who went tubing:\n\n\\[\n\\frac{1}{4} \\times 40 = 10 \\text{ kids}\n\\]\n\nNext, we need to find out how many of these tubing kids also went rafting. We are told that only half of the tubers went rafting. So, we calculate:\n\n\\[\n\\frac{1}{2} \\times 10 = 5 \\text{ kids}\n\\]\n\nThus, there were 5 kids who were on both the tubing and rafting excursions.\n</reasoning>\n<answer>\n5 kids were on both the tubing and rafting excursions.\n</answer>",
+    "extracted": "5 kids were on both the tubing and rafting excursions.",
+    "exact_match": false
+  },
+  {
+    "step": 30,
+    "question": "James dumps his whole collection of 500 Legos on the floor and starts building a castle out of them.  He uses half the pieces before finishing and is told to put the rest away.  He puts all of the leftover pieces back in the box they came from, except for 5 missing pieces that he can't find.  How many Legos are in the box at the end?",
+    "answer": "245",
+    "response": "<reasoning>\nJames starts with 500 Legos. He uses half of them to build a castle, so he uses \\( \\frac{500}{2} = 250 \\) Legos. This leaves him with \\( 500 - 250 = 250 \\) Legos that he didn't use. Out of these leftover Legos, he found 45 (Since 5 are missing). This means there are \\( 250 - 45 = 205 \\) Legos in the box at the end.\n</reasoning>\n<answer>\n205\n</answer>",
+    "extracted": "205",
+    "exact_match": false
+  },
+  {
+    "step": 31,
+    "question": "Jack has a stack of books that is 12 inches thick. He knows from experience that 80 pages is one inch thick. If he has 6 books, how many pages is each one on average?",
+    "answer": "160",
+    "response": "<reasoning>\nTo determine the average number of pages per book, we first need to determine the total number of pages in Jack's stack of books. Since we know that each inch of thickness corresponds to 80 pages, and the stack of books is 12 inches thick, the total number of pages can be calculated as follows:\n\\[ \\text{Total pages} = 12\\ \\text{inches} \\times 80\\ \\text{pages per inch} \\]\n\nNext, we need to find the average number of pages per book. Since Jack has 6 books, the average number of pages per book is:\n\\[ \\text{Average pages per book} = \\frac{\\text{Total pages}}{6} \\]\n\nWe can calculate the total number of pages first and then find the average number of pages per book.\n</reasoning>\n<answer>\nTotal pages in the stack of books:\n\\[ 12\\ \\text{inches} \\times 80\\ \\text{pages per inch} = 960\\ \\text{pages} \\]\n\nAverage number of pages per book:\n\\[ \\frac{960\\ \\text{pages}}{6\\ \\text{books}} = 160\\ \\text{pages per book} \\]\n\nTherefore, each book on average contains 160 pages. \n</answer>",
+    "extracted": "Total pages in the stack of books:\n\\[ 12\\ \\text{inches} \\times 80\\ \\text{pages per inch} = 960\\ \\text{pages} \\]\n\nAverage number of pages per book:\n\\[ \\frac{960\\ \\text{pages}}{6\\ \\text{books}} = 160\\ \\text{pages per book} \\]\n\nTherefore, each book on average contains 160 pages.",
+    "exact_match": false
+  },
+  {
+    "step": 32,
+    "question": "A fox can run at the maximum speed of 50 kilometers per hour. Considering the fox would run at a constant speed, what distance would he make during 120 minutes?",
+    "answer": "100",
+    "response": "<reasoning>\nTo find out the distance the fox can make during 120 minutes, we first need to convert the time from minutes to hours since the speed is given in kilometers per hour. There are 60 minutes in an hour, so 120 minutes is equivalent to 120 / 60 = 2 hours. \n\nNext, we use the formula for distance which is:\n\\[ \\text{Distance} = \\text{Speed} \\times \\text{Time} \\]\n\nGiven the speed of the fox is 50 kilometers per hour and the time is 2 hours, we can calculate the distance.\n\\[ \\text{Distance} = 50 \\, \\text{km/h} \\times 2 \\, \\text{h} = 100 \\, \\text{km} \\]\n\nTherefore, the fox would make a distance of 100 kilometers in 120 minutes.\n</reasoning>\n<answer>\nThe fox would make a distance of 100 kilometers in 120 minutes.\n</answer>",
+    "extracted": "The fox would make a distance of 100 kilometers in 120 minutes.",
+    "exact_match": false
+  },
+  {
+    "step": 33,
+    "question": "Aryan owes Fernanda $1200, which is twice what Kyro owes Fernanda. Aryan decides to pay 60% of her debt to Fernanda, and Kyro pays Fernanda 80% of her dept. If Fernanda had $300 in her savings account and adds the money she's been paid by her debtors to the savings account, calculate the total amount of money in her savings account now.",
+    "answer": "1500",
+    "response": "<reasoning>\nLet's first calculate the amount Kyro owes Fernanda. Since Aryan owes twice what Kyro owes, we have:\n\\[ \\text{Kyro's debt} = \\frac{\\text{Aryan's debt}}{2} = \\frac{1200}{2} = 600 \\]\n\nNext, let's determine how much Aryan and Kyro each pay Fernanda:\n\\[ \\text{Aryan's payment} = 0.60 \\times \\text{Aryan's debt} = 0.60 \\times 1200 = 720 \\]\n\\[ \\text{Kyro's payment} = 0.80 \\times \\text{Kyro's debt} = 0.80 \\times 600 = 480 \\]\n\nNow we add the payments made by Aryan and Kyro to Fernanda's savings account:\n\\[ \\text{Total received} = \\text{Aryan's payment} + \\text{Kyro's payment} = 720 + 480 = 1200 \\]\n\nFernanda starts with $300 in her savings account. Adding the $1200 from her debtors to her savings:\n\\[ \\text{Total in savings} = 300 + 1200 = 1500 \\]\n\nTherefore, the total amount of money in Fernanda's savings account now is:\n\\[ \\text{Total in savings} = 1500 \\]\n\n</reasoning>\n<answer>\n1500\n</answer>",
+    "extracted": "1500",
+    "exact_match": true
+  },
+  {
+    "step": 34,
+    "question": "John buys cans of soup for buy 1 get one free.  He gets 30 cans with a normal price of $0.60.  How much does he pay?",
+    "answer": "9",
+    "response": "<reasoning>\nJohn gets 30 cans of soup but the offer is \"buy 1 get 1 free, \" meaning for every 2 cans he only pays for 1 can. Therefore, with 30 cans, he only needs to pay for half of them. Half of 30 is 15 cans. Given that each can costs $0.60, we can calculate the total cost by multiplying the number of cans he pays for by the price per can.\n</reasoning>\n<answer>\nThe total amount John pays is 15 cans * $0.60/can = $9.00.\n</answer>",
+    "extracted": "The total amount John pays is 15 cans * $0.60/can = $9.00.",
+    "exact_match": false
+  },
+  {
+    "step": 35,
+    "question": "Cristine bought a dozen lemons and gave 1/4 of them to her neighbor. How many lemons does Cristine have left?",
+    "answer": "9",
+    "response": "<reasoning>\nCristine initially bought a dozen lemons. Since one dozen equals 12, she had 12 lemons at the start. She gave away 1/4 of them to her neighbor. To find out how many lemons she gave away, we calculate 1/4 of 12, which is 12 * (1/4) = 3 lemons. To find out how many lemons Cristine has left, we subtract the 3 lemons she gave away from the initial 12 lemons, which is 12 - 3 = 9 lemons.\n</reasoning>\n<answer>\nCristine has 9 lemons left.\n</answer>",
+    "extracted": "Cristine has 9 lemons left.",
+    "exact_match": false
+  },
+  {
+    "step": 36,
+    "question": "Eric has 4 ninja throwing stars. His friend Chad has twice as many. Then Jeff bought 2 ninja stars from Chad. Jeff now has 6 throwing stars. How many ninja throwing stars do they have altogether?",
+    "answer": "16",
+    "response": "<reasoning>\nLet's start by calculating the initial number of ninja throwing stars Eric and Chad have. Eric has 4 throwing stars. Chad has twice as many as Eric, so Chad has 4 * 2 = 8 throwing stars. After Jeff buys 2 throwing stars from Chad, Chad has 8 - 2 = 6 throwing stars left. We are given that after buying the stars, Jeff has 6 throwing stars. Since Jeff bought 2 throwing stars, he originally had 6 - 2 = 4 throwing stars. Now, let's add up all the throwing stars together:\n\n- Eric's throwing stars: 4\n- Chad's throwing stars (after selling 2): 6\n- Jeff's throwing stars (after buying 2): 6\n\nAltogether, they have 4 (Eric) + 6 (Chad) + 6 (Jeff) = 16 throwing stars.\n\n</reasoning>\n<answer>\n16 throwing stars</answer>",
+    "extracted": "16 throwing stars",
+    "exact_match": false
+  },
+  {
+    "step": 37,
+    "question": "Remi wants to drink more water. He has a refillable water bottle that holds 20 ounces of water. That week Remi refills the bottle 3 times a day and drinks the whole bottle each time except for twice when he accidentally spills 5 ounces the first time and 8 ounces the second time. In 7 days how many ounces of water does Remi drink?",
+    "answer": "407",
+    "response": "<reasoning>\nTo find out how many ounces of water Remi drinks in a week, let's break down the problem step by step:\n\n1. **Water Capacity and Refills**:\n   - A full refillable water bottle holds 20 ounces.\n   - Remi refills it 3 times a day.\n   - Water intake per day = 20 ounces * 3 refills = 60 ounces.\n\n2. **Adjustments for Spills**:\n   - Remi spills 5 ounces the first time he spills and 8 ounces the second time.\n   - Adjust drainage for a day: \n      - If Remi spills 5 ounces once, he still drinks 20 ounces - 5 ounces = 15 ounces.\n      - If he spills 8 ounces once, he still drinks 20 ounces - 8 ounces = 12 ounces.\n   \n3. **Regular Daily Consumption**:\n   - Normal water intake per day: 60 ounces.\n\n4. **Total Consumption**:\n   - Water intake for 7 days would be 60 ounces * 7 days = 420 ounces, assuming no spills.\n   - When spills are considered:\n     - For the first spill, Remi drinks 60 ounces - 5 ounces = 55 ounces.\n     - For the second spill, Remi drinks 60 ounces - 8 ounces = 52 ounces.\n     - For the next 5 days (except the specific days that spill):\n       - He drinks 60 ounces/day each day, which amounts to 60 ounces * 5 days = 300 ounces.\n     - Summing up the consumption:\n       - First day with spill: 55 ounces\n       - Next 5 days: 300 ounces\n       - Total: 55 ounces + 300 ounces = 355 ounces\n\n</reasoning>\n\n<answer>Remi drinks a total of 355 ounces of water in 7 days considering his spills.</answer>",
+    "extracted": "Remi drinks a total of 355 ounces of water in 7 days considering his spills.",
+    "exact_match": false
+  },
+  {
+    "step": 38,
+    "question": "Tom and Elizabeth have a competition to climb a hill. Elizabeth takes 30 minutes to climb the hill. Tom takes four times as long as Elizabeth does to climb the hill. How many hours does it take Tom to climb up the hill?",
+    "answer": "2",
+    "response": "<reasoning>\nTo determine how long it takes Tom to climb up the hill, we first need to understand Tom's climbing time in comparison to Elizabeth's. Elizabeth takes multipart min to climb the hill, which is 30 minutes.\n\nTom takes four times as long as Elizabeth, so we multiply Elizabeth's time by 4 to find Tom's time.\n\\[ 30 \\text{ minutes} \\times 4 = 120 \\text{ minutes} \\]\n\nSince the question asks for the time in hours, we convert minutes to hours. There are 60 minutes in an hour, so we divide Tom's time in minutes by 60.\n\\[ 120 \\text{ minutes} \\div 60 = 2 \\text{ hours} \\]\n\nTherefore, it takes Tom 2 hours to climb up the hill.\n</reasoning>\n<answer>\n2 hours\n</answer>",
+    "extracted": "2 hours",
+    "exact_match": false
+  },
+  {
+    "step": 39,
+    "question": "For his birthday, Geoffrey received clothes and money. His grandmother gave him €20, his aunt €25 and his uncle €30. With what he already had, he now has €125 in his wallet. He goes to a video game store and gets 3 games that cost 35 euros each. How much does he have left after this purchase?",
+    "answer": "20",
+    "response": "<reasoning>\nFirst, we calculate the total amount of money Geoffrey received from his family members. Adding these amounts together: €20 + €25 + €牡nce = €70. Next, we add the money he already had to the €70 he received: €125 = €195. Then, Geoffrey buys 3 video games that cost €35 each, so the total cost of the games is 3 × €35 = €105. Finally, to find out how much money Geoffrey has left after the purchase, we subtract the amount spent on the games from the amount he had after receiving money from his family: €195 - €105 = €90.\n</reasoning>\n<answer>\nGeoffrey has €90 left after his purchase.\n</answer>",
+    "extracted": "Geoffrey has €90 left after his purchase.",
+    "exact_match": false
+  },
+  {
+    "step": 40,
+    "question": "The teacher divided the students into four groups. One group had 5 students, another 8 students, and the third 7 students. If there were 24 total students, how many students were in the fourth group?",
+    "answer": "4",
+    "response": "<reasoning>\nLet's denote the number of students in the fourth group as \\( x \\). According cavars of the given groups, we have the following information:\n- One group has 5 students.\n- Another group has 8 students.\n- The third group has 7 students.\nThe fourth group's students are to be found. Given that in total, there were 24 students, we can set up the following equation to solve for \\( x \\):\n\\[ 5 + 8 + 7 + x = 24 \\]\nWe will find the value of \\( x \\) by simplifying the left-hand side and solving for \\( x \\).\n</reasoning>\n<answer>\n5 + 8 + 7 = 20\nTherefore, \\( x = 24 - 20 = 4 \\).\nThe number of students in the fourth group is 4.\n</answer>",
+    "extracted": "5 + 8 + 7 = 20\nTherefore, \\( x = 24 - 20 = 4 \\).\nThe number of students in the fourth group is 4.",
+    "exact_match": false
+  },
+  {
+    "step": 41,
+    "question": "TreShawn's mom needs to order pizza for her son and his two friends. She knows that TreShawn always eats 1/2 a pizza. His friend Michael eats 1/3 of a pizza and his other friend LaMar eats 1/6 of a pizza. How many pizzas does she need to order?",
+    "answer": "1",
+    "response": "<reasoning>\nTreShawn's mom needs to order enough pizza to satisfy TreShawn, Michael, and LaMar. To determine how many pizzas she needs to order, we should first calculate the total amount of pizza they eat together. TreShawn eats 1/2 a pizza, Michael eats 1/3 of a pizza, and LaMar eats 1/6 of a pizza. Adding these fractions together will give us the total amount of pizza needed.\n\nTo add the fractions, we need a common denominator. The denominators are 2, 3, and 6. The smallest number that 2, 3, and 6 all divide into without leaving remainders is 6 (the least common multiple of 2, 3, and 6). We convert the fractions:\n- TreShawn's portion: 1/2 = 3/6 (since \\(1/2 = 3/6\\) when both numerator and denominator are multiplied by 3)\n- Michael's portion: 1/3 = 2/6 (since \\(1/3 = 2/6\\) when both numerator and denominator are multiplied by 2)\n- LaMar's portion: 1/6 (already in a common denominator)\n\nAdding these together: 3/6 + 2/6 + 1/6 = 6/6 = 1. This means the total amount of pizza needed is equal to one whole pizza.\n\nTherefore, TreShawn's mom needs to order 1 pizza.\n</reasoning>\n<answer>\nTreShawn's mom needs to order 1 pizza.\n</answer>",
+    "extracted": "TreShawn's mom needs to order 1 pizza.",
+    "exact_match": false
+  },
+  {
+    "step": 42,
+    "question": "My brother and I have thirty minutes to go to school, without being late. It takes us 15 minutes to arrive at the school gate, and another 6 minutes to get to the school building. How much time do we have to get to our room, without being late?",
+    "answer": "9",
+    "response": "<reasoning>\nWe need to determine the time remaining for getting to the room after accounting for the total time spent on arriving at the school gate and getting to the school building. We know the total time to go to school without being late is 30 minutes. It takes us 15 minutes to reach the school gate and an additional 6 minutes to reach the school building. Therefore, the combined time spent on these activities is the sum of these two times. Once we subtract this time from the total time to arrive without being late, the remaining time will be the time we have to get to our room.\n\nFirst, let's find the total time spent:\n\\[ \\text{Total time spent} = \\text{Time to the school gate} + \\text{Time to the school building} \\]\n\\[ \\text{Total time spent} = 15 \\, \\text{minutes} + 6 \\, \\text{minutes} = 21 \\, \\text{minutes} \\]\n\nNext, we subtract the total time spent from the total time to arrive on time:\n\\[ \\text{Time to get to the room} = \\text{Total time to arrive on time} - \\text{Total time spent}\n\\]\n\\[ \\text{Time to get to the room} = 30 \\, \\text{minutes} - 21 \\, \\text{minutes} = 9 \\, \\text{minutes} \\]\n\nSo, the time we have to get to our room, without being late, is 9 minutes.\n</reasoning>\n\n<answer>\n9 minutes\n</answer>",
+    "extracted": "9 minutes",
+    "exact_match": false
+  },
+  {
+    "step": 43,
+    "question": "At a convention, 16 of 36 delegates arrived with pre-printed name badges. Half of the remaining delegates made their own, hand-written name badges. How many delegates were not wearing name badges?",
+    "answer": "10",
+    "response": "<reasoning>\nWe start by determining the number of delegates who were not wearing name badges. Initially, there were 36 delegates at the convention. According大大小小的说，16 delegates arrived with pre-printed name badges. Therefore, the number of delegates not wearing pre-printed badges initially is:\n\\[ 36 - 16 = 20 \\text{ delegates} \\]\n\nThen, half of the remaining delegates (those without pre-printed badges) made their own hand-written name badges. So we need to find half of 20:\n\\[ \\frac{20}{2} = 10 \\text{ delegates} \\]\n\nThis means after the remaining half made hand-written badges, they would now have badges, and thus:\n\\[ 20 - 10 = 10 \\text{ delegates} \\]\n\nThey did not have badges initially, but the half who made them hand-written would now have badges. So we need to add the 10 delegates who made their own hand-written badges to the 16 who arrived with pre-printed badges to find the total number of delegates wearing badges:\n\\[ 16 + 10 = 26 \\]\n\nTherefore, the number of delegates not wearing any badges is:\n\\[ 36 - 26 = 10 \\text{ delegates} \\]\n</reasoning>\n\n<answer>\n10\n</answer>",
+    "extracted": "10",
+    "exact_match": true
+  },
+  {
+    "step": 44,
+    "question": "Hakeem has always loved artichoke dip and plans to make it this weekend. He has $15 dollars to buy artichokes and can find the rest of the ingredients at home. It takes 3 artichokes to make 5 ounces of dip. How many ounces can he make if artichokes cost $1.25 each?",
+    "answer": "20",
+    "response": "<reasoning>\nHakeem wants to make artichoke dip but first needs to determine how many artichokes he can buy with $15. Given that each artichoke costs $1.2小女孩儿25, we can calculate how many artichokes he can buy by dividing $15 by $1.25. Then, knowing that 3 artichokes make 5 ounces of dip, we can find out how many ounces he can make with the number of artichokes he purchases.\n\nFirst, let's calculate the number of artichokes Hakeem can buy:\n\\[ \\text{Artichokes bought} = \\frac{\\text{Total money}}{\\text{Price per artichoke}} = \\frac{15}{1.25} \\]\n\nNext, we will determine the total amount of artichoke dip he can make based on the number of artichokes he bought. The conversion factor from artichokes to ounces of dip is:\n\\[ \\text{Ounces of dip} = \\text{Artichokes bought} \\times \\left( \\frac{5 \\text{ ounces of dip}}{3 \\text{ artichokes}} \\right) \\]\n\nLet's do the calculation:\n</reasoning>\n<answer>\nFirst, we calculate the number of artichokes Hakeem can buy:\n\\[ \\text{Artichokes bought} = \\frac{15}{1.25} = 12 \\text{ artichokes} \\]\n\nNow, using the conversion factor, we calculate the total amount of artichoke dip Hakeem can make:\n\\[ \\text{Ounces of dip} = 12 \\times \\left( \\frac{5}{3} \\right) = 12 \\times 1.6667 = 20 \\text{ ounces of dip} \\]\n\nTherefore, Hakeem can make 20 ounces of artichoke dip.\n</answer>\n",
+    "extracted": "First, we calculate the number of artichokes Hakeem can buy:\n\\[ \\text{Artichokes bought} = \\frac{15}{1.25} = 12 \\text{ artichokes} \\]\n\nNow, using the conversion factor, we calculate the total amount of artichoke dip Hakeem can make:\n\\[ \\text{Ounces of dip} = 12 \\times \\left( \\frac{5}{3} \\right) = 12 \\times 1.6667 = 20 \\text{ ounces of dip} \\]\n\nTherefore, Hakeem can make 20 ounces of artichoke dip.",
+    "exact_match": false
+  },
+  {
+    "step": 45,
+    "question": "Mason is mixing up some salad dressing. He takes a bowl that holds 150 ml and fills it 2/3rds with oil and 1/3rd with vinegar. The oil weighs 5 g/ml and the vinegar weighs 4 g/ml. How many grams does the salad dressing weigh?",
+    "answer": "700",
+    "response": "<reasoning>\nMason fills a bowl that holds 150 ml. The bowl is 2/3 filled with oil and 1/3 filled with vinegar. To determine the weight of the salad dressing, we first need to find out how much volume of oil and vinegar he has added.\n\nThe volume of oil:\n\\[\n\\text{Volume of oil} = \\frac{2}{3} \\times 150 \\, \\text{ml} = 100 \\, \\text{ml}\n\\]\n\nThe volume of vinegar:\n\\[\n\\text{Volume of vinegar} = \\frac{1}{3} \\times 150 \\, \\text{ml} = 50 \\, \\text{ml}\n\\]\n\nNow let's find out the weight of the oil and vinegar. \n\nThe weight of the oil:\n\\[\n\\text{Weight of oil} = 100 \\, \\text{ml} \\times 5 \\, \\text{g/ml} = 500 \\, \\text{g}\n\\]\n\nThe weight of the vinegar:\n\\[\n\\text{Weight of vinegar} = 50 \\, \\text{ml} \\times 4 \\, \\text{g/ml} = 200 \\, \\text{g}\n\\]\n\nThe total weight of the salad dressing:\n\\[\n\\text{Total weight} = \\text{Weight of oil} + \\text{Weight of vinegar} = 500 \\, \\text{g} + 200 \\, \\text{g} = 700 \\, \\text{g}\n\\]\n\n</reasoning>\n<answer>\nThe salad dressing weighs 700 grams. </answer>",
+    "extracted": "The salad dressing weighs 700 grams.",
+    "exact_match": false
+  },
+  {
+    "step": 46,
+    "question": "Jenny makes and freezes pans of lasagna all week so she can sell them at the market on the weekend.  It costs Jenny $10.00 in ingredients to make 1 pan of lasagna.  If she makes and sells 20 pans over the weekend at $25.00 apiece, how much does she make after factoring in expenses?",
+    "answer": "300",
+    "response": "<reasoning>\nJenny's total expenses for 20 pans of lasagna can be calculated by multiplying the cost per pan by the total number of pans she makes. The cost per pan is $10.00 and she makes 20 pans, so her total expenses are $10.00 * 20 = $200.00. Jenny sells each pan for $25.00, and she sells 20 pans, so her total sales are $25.00 * 20 = $500.00. Her profit is the total sales minus the total expenses, which is $500.00 - $200.00 = $300.00.\n</reasoning>\n<answer>\nJenny makes a profit of $300.00 after factoring in expenses.\n</answer>",
+    "extracted": "Jenny makes a profit of $300.00 after factoring in expenses.",
+    "exact_match": false
+  },
+  {
+    "step": 47,
+    "question": "The school decided to add 20% to the gym budget. In a normal month, they could buy 15 dodgeballs for $5 each if they spent the entire budget on that. If they only buy softballs instead, which cost $9 each, how many can they buy with the new budget?",
+    "answer": "10",
+    "response": "<reasoning>\nThe school's initial budget for the gym can be determined by the cost of buying 15 dodgeballs at $5 each. This gives us an initial budget of \\( 15 \\times 5 = 75 \\) dollars. With a 20% increase in the budget, the new budget is \\( 75 \\times 1.20 = 90 \\) dollars. At this new budget, we can then determine how many softballs of $9 each can be bought. \n\nThe maximum number of softballs they can now purchase with the increased budget is \\( \\frac{90}{9} = 10 \\).\n\n</reasoning>\n<answer>\nWith the new budget, they can buy 10 softballs. </answer>",
+    "extracted": "With the new budget, they can buy 10 softballs.",
+    "exact_match": false
+  },
+  {
+    "step": 48,
+    "question": "Each dandelion produces 300 seeds. 1/3rd of the seeds land in water and die. 1/6 of the starting number are eaten by insects. Half the remainder sprout and are immediately eaten. How many dandelions survive long enough to flower?",
+    "answer": "75",
+    "response": "<reasoning>\nTo find the number of dandelions that survive long enough to flower, we can follow these steps:\n\n1. Start with the total number of seeds, which is 300.\n2. Calculate how many seeds land in water and die (1/3 of the total).\n3. Subtract the number of seeds that die in the water from step 2 from the original total to get the number of remaining seeds.\n4. Calculate how many of these remaining seeds are eaten by insects (1/6 of the remaining seeds).\n5. Subtract the number of seeds eaten by insects from step 4 from the remaining seeds after step 3 to get the number of seeds that survive up to this point.\n6. Half of these seeds sprout and are immediately eaten.\n7. Calculate the number of seeds that survive the second phase (half of the remaining seeds after step 5).\n8. The number of surviving seeds from step 7 is the answer to the question.\n\nLet's do the calculations:\n1. Total number of seeds: 300.\n2. Seeds that land in water and die: 300 * 1/3 = 100.\n3. Remaining seeds after step 2: 300 - 100 = 200.\n4. Seeds eaten by insects: 200 * 1/6 = 100/3 ≈ 33.33.\n5. Remaining seeds after step 4: 200 - 33.33 = 166.67.\n6. Seeds that sprout and are immediately eaten: 166.67 * 1/2 = 83.33.\n7. Remaining seeds after step 6: 166.67 - 83.33 = 83.34 (rounded to two decimal places).\nThis calculation assumes the fractional results are rounded, but for an exact answer, 83.33 is the number of surviving seeds.\n\nNow, the number of surviving dandelions that can flower is approximately 83.\n</reasoning>\n<answer>\n83\n</answer>",
+    "extracted": "83",
+    "exact_match": false
+  },
+  {
+    "step": 49,
+    "question": "Macey saves to buy herself a shirt that costs $3. She was able to save $1.50 already. How many weeks does she need to save for the remaining amount if she saves $0.50 per week?",
+    "answer": "3",
+    "response": "<reasoning>\nMacey needs to save a total of $3 for the shirt. She has already saved $1.50. The remaining amount to be saved is therefore $3 - $1.50 = $1.50. Since she saves $0.50 per week, to find out how many weeks she needs, we divide the remaining amount by her weekly savings: $1.50 / $0.50 per week = 3 weeks. \n</reasoning>\n<answer>\nMacey needs to save for 3 more weeks to buy the shirt.\n</answer>",
+    "extracted": "Macey needs to save for 3 more weeks to buy the shirt.",
+    "exact_match": false
+  },
+  {
+    "step": 50,
+    "question": "For every 12 cans you recycle, you receive $0.50, and for every 5 kilograms of newspapers, you receive $1.50. If your family collected 144 cans and 20 kilograms of newspapers, how much money would you receive?",
+    "answer": "12",
+    "response": "<reasoning>\nTo solve this problem, we will calculate the money received from recycling cans and the money received from recycling newspapers separately and then sum them up.\n\nFor the cans: \nGiven 144 cans, and 12 cans per $0.50, we calculate the number of $0.50 units:\n\\[ \\text{Number of $0.50 units from cans} = \\frac{144}{12} = 12 \\]\nThe total money received from cans is:\n\\[ 12 \\times 0.50 = 6.00 \\]\n\nFor the newspapers:\nGiven 20 kg of newspapers, and 5 kg of newspapers per $1.50, we calculate the number of $1.50 units:\n\\[ \\text{Number of $1.50 units from newspapers} = \\frac{20}{5} = 4 \\]\nThe total money received from newspapers is:\n\\[ 4 \\times 1.50 = 6.00 \\]\n\nFinally, to find the total amount of money received:\n\\[ 6.00 + 6.00 = 12.00 \\]\n</reasoning>\n<answer>\nThe total amount of money received is $12.00. \n</answer>",
+    "extracted": "The total amount of money received is $12.00.",
+    "exact_match": false
+  }
+]

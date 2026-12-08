@@ -1,0 +1,6 @@
+- ✅ **DGRPO Method 1 trains end to end.** It plugs into TRL's `GRPOTrainer` as one more reward function, with no trainer changes. 50 steps took 08:18, against 08:36 for GRPO (1× NVIDIA A100-SXM4-40GB). *Existence result.*
+- ➖ **No detectable accuracy difference in the pilot.** 20/50 (GRPO) vs 19/50 (DGRPO) training steps had at least one correct completion: DGRPO − GRPO = -2 pp (95% CI -14 to +10 pp). With one seed, 50 steps and training prompts only, this rules out neither a gain nor a loss.
+- ➖ **The rarity bonus was small.** On steps with a correct answer it added 0.023 reward per completion on average; a correct answer earns 2.0.
+- ❌ **The correctness reward (shared by both runs) is far too strict.** Exact string match counted 4/50 of the GRPO run's logged answers as correct. A last-number check counts 41/50. Most "wrong" answers were right, but written as a sentence.
+- ❌ **Two of the five reward functions never fired** (0/50 steps, both runs). Counterfactual on the logged answers: `soft_format_reward_func`'s regex matches 0/50 as written and 48/50 with `re.DOTALL`. The strict regex still matches only 1/50 with `re.DOTALL`, because it also demands exact newlines.
+- ❔ **The diversity hypothesis is untested.** No diversity metric was measured, Method 2 has no code, and neither trained adapter was evaluated on held-out problems.
