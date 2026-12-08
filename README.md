@@ -413,8 +413,8 @@ The write-up and implementation date from March 2025 (pilot run 2025-03-23). Nei
 | TRL `GRPOTrainer` (pinned commit) | GRPO training loop | [source at `e95f9fb`](https://github.com/huggingface/trl/blob/e95f9fb74a3c3647b86f251b7e230ec51c64b72b/trl/trainer/grpo_trainer.py) |
 | Unsloth | 4-bit loading, LoRA, faster GRPO | [repo](https://github.com/unslothai/unsloth) |
 | vLLM | fast sampling of the 8 completions | [repo](https://github.com/vllm-project/vllm) · [paper](https://arxiv.org/abs/2309.06180) |
-| LoRA / QLoRA (bitsandbytes NF4) | parameter-efficient fine-tuning of a 4-bit model | [LoRA](https://arxiv.org/abs/2106.09685) · [QLoRA](https://arxiv.org/abs/2305.14314) |
-| Transformers, PyTorch, Datasets | model and data plumbing | [Transformers](https://github.com/huggingface/transformers) · [PyTorch](https://pytorch.org) |
+| LoRA / QLoRA via PEFT (bitsandbytes NF4) | parameter-efficient fine-tuning of a 4-bit model (Unsloth's `get_peft_model` wraps PEFT) | [LoRA](https://arxiv.org/abs/2106.09685) · [QLoRA](https://arxiv.org/abs/2305.14314) · [PEFT](https://github.com/huggingface/peft) · [bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes) |
+| Transformers, PyTorch, Datasets | model and data plumbing | [Transformers](https://github.com/huggingface/transformers) · [PyTorch](https://pytorch.org) · [Datasets](https://github.com/huggingface/datasets) |
 | Weights & Biases | training logs | [wandb.ai](https://wandb.ai) |
 | matplotlib, uv, pytest | figures, script runner, tests | [matplotlib](https://matplotlib.org) · [uv](https://docs.astral.sh/uv/) · [pytest](https://pytest.org) |
 
@@ -506,7 +506,7 @@ Values are from the notebook ([.py:328](diverse_group_relative_policy_optimizati
 - **Exact-match correctness** ([.py:273](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L273)) rejects correct answers written as a sentence (see the examples above).
 - **`soft_format` / `strict_format`** ([.py:284](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L284)) call `re.match` without `re.DOTALL`, so `.` cannot cross the newlines inside `<reasoning>` ([Python docs](https://docs.python.org/3/library/re.html#re.DOTALL)).
 - **DGRPO token probabilities** are computed on the completion without the prompt, and twice per correct completion ([.py:540](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L540) and [.py:555](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L555)).
-- **The DGRPO reward is a `lambda`**, so TRL logs its column as a blank name (`rewards/`). The parser renames it to `rewards/dgrpo_reward_func`.
+- **The DGRPO reward is a `lambda`**, so TRL logs its column as `rewards/<lambda>` ([TRL names columns after `__name__`](https://github.com/huggingface/trl/blob/e95f9fb74a3c3647b86f251b7e230ec51c64b72b/trl/trainer/grpo_trainer.py#L538)). The notebook's HTML progress table writes that name unescaped, so it renders as a blank header (`rewards /`). The parser renames it to `rewards/dgrpo_reward_func`.
 - **`plot_comparison()` reads `reward/mean`**, but TRL logs `reward` ([.py:861](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L861)). The reward panel is therefore skipped and the "final reward" bar is 0. The notebook's own plot shows loss, learning rate and that bar; use `assets/pilot_training_curves.png` instead.
 - **`test_models()`** was never run. It answers one question per model, which would not be an evaluation anyway.
 - **Google Drive saving:** the mount cell is commented out (see [Installation](#installation-and-usage)).

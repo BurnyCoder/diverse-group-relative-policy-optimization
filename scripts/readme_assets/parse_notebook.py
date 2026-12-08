@@ -14,8 +14,11 @@ from pathlib import Path  # path type accepted by load_notebook
 
 # Which training function each run's cell calls; used to label tables by cell source, not index.
 RUN_MARKERS = {"grpo": "train_grpo()", "dgrpo": "train_dgrpo()"}
-# TRL names a reward column after the function's __name__; a lambda has none, so the HTML shows
-# "rewards /" with an empty name. In the DGRPO run that lambda wraps dgrpo_reward_func.
+# TRL names a reward column f"rewards/{reward_func.__name__}" (pinned source, line 538:
+# https://github.com/huggingface/trl/blob/e95f9fb74a3c3647b86f251b7e230ec51c64b72b/trl/trainer/grpo_trainer.py#L538).
+# A lambda's __name__ is "<lambda>", which the notebook's HTML table writes unescaped, so an HTML
+# parser reads it as a tag and the header text is just "rewards /". In the DGRPO run that lambda
+# wraps dgrpo_reward_func.
 BLANK_REWARD_COLUMN = {"grpo": "rewards/correctness_reward_func", "dgrpo": "rewards/dgrpo_reward_func"}
 
 
