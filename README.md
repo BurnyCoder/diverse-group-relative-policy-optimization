@@ -99,25 +99,29 @@ Unlike Method 1, the rarity term applies to *all* completions, incorrect ones in
 | Status in this repo | implemented (TRL) | implemented, piloted for 50 steps | **not implemented** |
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph G["GRPO"]
+        direction LR
         g1["rewards r_i<br/>(format + exact-match correctness)"] --> g2["A_i = (r_i − mean r) / std r"]
     end
     subgraph M1["DGRPO Method 1 (implemented)"]
+        direction LR
         m0["mean token probability p_i<br/>of each correct completion"] --> m1["r'_i = r_i + 0.5 · max(0, 1 − p_i / p̄)<br/>(correct completions only)"]
         m1 --> m2["A_i = (r'_i − mean r') / std r'"]
     end
     subgraph M2["DGRPO Method 2 (paper only)"]
+        direction LR
         e0["embeddings v_i"] --> e1["rarity_i = 1 − avg_sim_i / max avg_sim"]
         e2["min-max reward r̂_i"] --> e3["s_i = (1 − λ) r̂_i + λ rarity_i"]
         e1 --> e3 --> e4["A_i = (s_i − mean s) / std s"]
     end
+    G ~~~ M1 ~~~ M2
 ```
 
 ## Architecture and data flow
 
 ```mermaid
-flowchart LR
+flowchart TB
     D["GSM8K train question<br/>+ system prompt asking for<br/>reasoning and answer tags"] --> P["Policy π_θ<br/>Qwen2.5-3B-Instruct<br/>4-bit + LoRA r = 64 (Unsloth)"]
     P -->|"vLLM sampling"| S["G = 8 completions"]
     S --> F["Format rewards<br/>xmlcount · soft · strict · int"]
