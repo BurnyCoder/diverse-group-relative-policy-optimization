@@ -1,34 +1,578 @@
 # Diverse Group Relative Policy Optimization (DGRPO): Upweighting Rare, Accurate Solutions for STEM and Art
 
-Language models trained with reinforcement learning often converge to common solution patterns, limiting their creative problem-solving capabilities. This paper introduces Diverse Group Relative Policy Optimization (DGRPO), an extension of Group Relative Policy Optimization (GRPO) that specifically addresses this limitation. While GRPO normalizes rewards within groups of responses to promote accuracy, DGRPO incorporates solution diversity into the advantage calculation through two novel approaches: (1) upweighting less likely but correct tokens to incentivize rare solutions, and (2) quantifying solution uniqueness using cosine similarity of neural embeddings. By introducing a configurable diversity weight parameter, DGRPO allows practitioners to balance accuracy with exploration of diverse solution strategies. My approach encourages language models to discover multiple valid approaches to problems, a critical capability for applications in scientific discovery, mathematical problem-solving, creative coding, and art. DGRPO demonstrates how reinforcement learning can be adapted to reward not just correctness but also the novelty and diversity of solutions in generative AI systems.
+> **Status: work in progress.** This repo holds a method proposal ([paper](Diverse_Group_Relative_Policy_Optimization_%28DGRPO%29.pdf)), a Colab notebook that implements one of the two proposed methods, and one 50-step pilot run comparing it with GRPO. There is no held-out evaluation yet, and the core claim (that DGRPO makes correct solutions more diverse) has **not been tested**. See [Highlights](#highlights-what-works-and-what-doesnt).
 
-Read `Diverse_Group_Relative_Policy_Optimization_(DGRPO).pdf` paper for more details.
+## TL;DR
 
-## Usage
+**In plain words.** Language models trained with reinforcement learning to solve math problems are rewarded for correct answers. Over time they tend to repeat the solution styles they already prefer. DGRPO is an idea for also rewarding *correct answers the model rarely gives*, so it keeps several ways of solving a problem. That matters for scientific discovery, mathematics, creative coding and art, where the unusual correct idea is often the valuable one.
 
-Run `Diverse_Group_Relative_Policy_Optimization_(DGRPO).ipynb` locally or in Google Colab.
+**For experts.** DGRPO changes the reward that enters [GRPO](https://arxiv.org/abs/2402.03300)'s group-normalised advantage.
+- **Method 1 (implemented).** Each correct completion gets α·max(0, 1 − p<sub>i</sub>/p̄) added to its reward, with α = 0.5. Here p<sub>i</sub> is the completion's mean per-token probability under the policy, and p̄ is the mean over the group's correct completions.
+- **Method 2 (paper only, no code).** A min-max-normalised reward is mixed with an embedding-based rarity score, 1 − (mean cosine similarity / max over the group), using a diversity weight λ ∈ [0, 1], before the group normalisation.
+
+The repo contains:
+- a Colab notebook: [Unsloth](https://github.com/unslothai/unsloth) + [vLLM](https://github.com/vllm-project/vllm) + [TRL](https://github.com/huggingface/trl) `GRPOTrainer`, Qwen2.5-3B-Instruct, [GSM8K](https://huggingface.co/datasets/openai/gsm8k)
+- the paper
+- a GRPO-vs-DGRPO pilot whose saved logs are turned into every table and figure below by one script, [`scripts/build_readme_assets.py`](scripts/build_readme_assets.py)
+
+## The project at a glance
+
+| X/Twitter summary card | Poster (NeurIPS 2026 main-conference size, 140 × 90 cm) |
+|---|---|
+| [![DGRPO summary card for X/Twitter](assets/dgrpo_x_summary.png)](assets/dgrpo_x_summary.png) | [![DGRPO poster](assets/dgrpo_poster.png)](assets/dgrpo_poster.pdf) |
+
+Both images are generated from the run logs by `scripts/build_readme_assets.py`. Click the poster for the vector PDF.
+
+## Highlights: what works and what doesn't
+
+<!-- BEGIN:highlights -->
+- ✅ **DGRPO Method 1 trains end to end.** It plugs into TRL's `GRPOTrainer` as one more reward function, with no trainer changes. 50 steps took 08:18, against 08:36 for GRPO (1× NVIDIA A100-SXM4-40GB). *Existence result.*
+- ➖ **No detectable accuracy difference in the pilot.** 20/50 (GRPO) vs 19/50 (DGRPO) training steps had at least one correct completion: DGRPO − GRPO = -2 pp (95% CI -14 to +10 pp). With one seed, 50 steps and training prompts only, this rules out neither a gain nor a loss.
+- ➖ **The rarity bonus was small.** On steps with a correct answer it added 0.023 reward per completion on average; a correct answer earns 2.0.
+- ❌ **The correctness reward (shared by both runs) is far too strict.** Exact string match counted 4/50 of the GRPO run's logged answers as correct. A last-number check counts 41/50. Most "wrong" answers were right, but written as a sentence.
+- ❌ **Two of the five reward functions never fired** (0/50 steps, both runs). Counterfactual on the logged answers: `soft_format_reward_func`'s regex matches 0/50 as written and 48/50 with `re.DOTALL`. The strict regex still matches only 1/50 with `re.DOTALL`, because it also demands exact newlines.
+- ❔ **The diversity hypothesis is untested.** No diversity metric was measured, Method 2 has no code, and neither trained adapter was evaluated on held-out problems.
+<!-- END:highlights -->
+
+Numbers come from the [pilot run](#results-pilot-run) and are regenerated by `uv run scripts/build_readme_assets.py`. CI = confidence interval; pp = percentage points.
+
+## Motivation
+
+**In plain words.** Reinforcement learning (RL) with automatically checkable answers makes models more likely to get a math problem right on the first try. Several studies suggest it also makes them *narrower*: they stop producing some correct solutions they could produce before training. DGRPO asks whether the training signal can be changed so the model is also paid for correct solutions it rarely produces.
+
+**For experts.**
+- [Yue et al. (2025)](https://arxiv.org/abs/2504.13837), a NeurIPS 2025 oral, find that RL-with-verifiable-rewards models beat their base models at small k. Base models reach higher pass@k when k is large.
+- [He, Fried & Welleck (2025)](https://arxiv.org/abs/2506.02355), EMNLP 2025, identify a *rank bias* in GRPO: highly probable correct trajectories are reinforced while rare correct ones are neglected, which hurts pass@N.
+
+DGRPO targets the same failure. It reshapes the reward of correct completions by how unlikely (Method 1) or how semantically unusual (Method 2) they are within their group. The intended applications are scientific discovery, mathematical problem solving, creative coding and art.
+
+## Method
+
+### Background: GRPO
+
+Group Relative Policy Optimization was introduced in [DeepSeekMath (Shao et al., 2024)](https://arxiv.org/abs/2402.03300) and used to train [DeepSeek-R1](https://arxiv.org/abs/2501.12948) (§2.2.1). It is a variant of [PPO (Schulman et al., 2017)](https://arxiv.org/abs/1707.06347) without a value network. For each question q it samples G outputs o<sub>1..G</sub> from the old policy, scores them with rewards r<sub>1..G</sub>, and uses the group-normalised reward as every token's advantage:
+
+$$A_i = \frac{r_i - \mathrm{mean}(r_1,\dots,r_G)}{\mathrm{std}(r_1,\dots,r_G)}$$
+
+The policy maximises PPO's clipped surrogate with these advantages, minus β·D<sub>KL</sub>(π<sub>θ</sub> ‖ π<sub>ref</sub>). The KL uses the estimator π<sub>ref</sub>/π<sub>θ</sub> − log(π<sub>ref</sub>/π<sub>θ</sub>) − 1 (DeepSeekMath Eq. 4).
+
+**What the pinned TRL actually computes.** The notebook installs TRL commit [`e95f9fb`](https://github.com/huggingface/trl/blob/e95f9fb74a3c3647b86f251b7e230ec51c64b72b/trl/trainer/grpo_trainer.py) (0.15.0.dev0). At that commit:
+1. The reward functions are summed with equal weight.
+2. A<sub>i</sub> = (r<sub>i</sub> − mean)/(std + 1e-4) per group.
+3. The loss is −[exp(log π − log π.detach())·A − β·KL] with β = 0.04 (the default in `grpo_config.py`).
+4. It takes one gradient step per batch, so the probability ratio equals 1 and there is **no clipping**.
+
+### DGRPO Method 1: token-probability rarity bonus (implemented)
+
+For each correct completion o<sub>i</sub> of a group:
+1. Compute p<sub>i</sub>, the mean probability the policy assigns to each of its tokens.
+2. Average p<sub>i</sub> over the group's correct completions to get p̄.
+3. Add a bonus:
+
+$$r_i' = \begin{cases} r_i + \alpha \max\left(0,\ 1 - \dfrac{p_i}{\bar p}\right) & \text{if } o_i \text{ is correct} \\ r_i & \text{otherwise} \end{cases} \qquad \alpha = 0.5$$
+
+Correct completions that are less likely than the average correct completion get up to α extra reward; the others get nothing extra. The bonus is one more TRL reward function, `dgrpo_reward_func` ([.py:511](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L511)). It returns 2.0 + bonus for an exact-match-correct answer and 0 otherwise, so it reaches the policy through the standard group normalisation above.
+
+Implementation details that matter when reading the results (see [Known issues](#known-issues)):
+- p<sub>i</sub> comes from `get_token_probabilities` ([.py:477](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L477)). It runs the policy under `torch.no_grad()` on the **completion text alone**, without the prompt or chat template. So it measures the completion's unconditional likelihood, not π(o<sub>i</sub> | q).
+- The bonus rewards *sequence-level* rarity among correct completions. Despite the paper's wording ("upweighting less likely but correct tokens"), it does not reweight individual tokens.
+- α = 0.5 is hard-coded. Method 1 has no configurable weight.
+
+### DGRPO Method 2: embedding-similarity rarity (proposed in the paper, not implemented)
+
+Embed each solution, v<sub>i</sub> = Embed(s<sub>i</sub>). Measure each solution's mean cosine similarity to the group, turn it into a rarity score, and mix it with the min-max-normalised reward r̂<sub>i</sub> using a diversity weight λ ∈ [0, 1]:
+
+$$\overline{\mathrm{sim}}_i = \frac{1}{G}\sum_{j=1}^{G} \cos(v_i, v_j), \qquad \mathrm{rarity}_i = 1 - \frac{\overline{\mathrm{sim}}_i}{\max_k \overline{\mathrm{sim}}_k}$$
+
+$$s_i = (1-\lambda)\,\hat r_i + \lambda\,\mathrm{rarity}_i, \qquad \hat r_i = \frac{r_i - r_{\min}}{r_{\max} - r_{\min}}, \qquad A_i^{\mathrm{DGRPO}} = \frac{s_i - \mathrm{mean}(s)}{\mathrm{std}(s)}$$
+
+Unlike Method 1, the rarity term applies to *all* completions, incorrect ones included; the paper's formula does not restrict it to correct ones. The paper does not specify an embedding model.
+
+### GRPO vs the two DGRPO variants
+
+| | GRPO | DGRPO Method 1 | DGRPO Method 2 |
+|---|---|---|---|
+| Extra signal | none | mean token probability p<sub>i</sub> of each correct completion | embedding cosine similarity between completions |
+| Where it enters | rewards → group-normalised advantage | added to the reward of correct completions, before normalisation | mixed with the normalised reward, before normalisation |
+| Knob | none | α (fixed at 0.5 in code) | λ ∈ [0, 1] |
+| Extra compute per group | none | one extra forward pass per correct completion | one embedding-model pass per completion |
+| Status in this repo | implemented (TRL) | implemented, piloted for 50 steps | **not implemented** |
+
+```mermaid
+flowchart LR
+    subgraph G["GRPO"]
+        g1["rewards r_i<br/>(format + exact-match correctness)"] --> g2["A_i = (r_i − mean r) / std r"]
+    end
+    subgraph M1["DGRPO Method 1 (implemented)"]
+        m0["mean token probability p_i<br/>of each correct completion"] --> m1["r'_i = r_i + 0.5 · max(0, 1 − p_i / p̄)<br/>(correct completions only)"]
+        m1 --> m2["A_i = (r'_i − mean r') / std r'"]
+    end
+    subgraph M2["DGRPO Method 2 (paper only)"]
+        e0["embeddings v_i"] --> e1["rarity_i = 1 − avg_sim_i / max avg_sim"]
+        e2["min-max reward r̂_i"] --> e3["s_i = (1 − λ) r̂_i + λ rarity_i"]
+        e1 --> e3 --> e4["A_i = (s_i − mean s) / std s"]
+    end
+```
+
+## Architecture and data flow
+
+```mermaid
+flowchart LR
+    D["GSM8K train question<br/>+ system prompt asking for<br/>reasoning and answer tags"] --> P["Policy π_θ<br/>Qwen2.5-3B-Instruct<br/>4-bit + LoRA r = 64 (Unsloth)"]
+    P -->|"vLLM sampling"| S["G = 8 completions"]
+    S --> F["Format rewards<br/>xmlcount · soft · strict · int"]
+    S --> C1["GRPO run:<br/>exact-match correctness, 2.0"]
+    S --> C2["DGRPO run:<br/>exact-match 2.0 + rarity bonus"]
+    P -.->|"token probabilities p_i"| C2
+    F --> R["sum of rewards r_i"]
+    C1 --> R
+    C2 --> R
+    R --> A["group-normalised advantage A_i"]
+    A --> U["policy-gradient step + β·KL to π_ref<br/>(TRL GRPOTrainer)"]
+    U -->|"update LoRA weights"| P
+```
+
+Only the correctness box differs between the two pilot runs. Everything else (model, data order, format rewards, hyperparameters) is shared.
+
+**What happens when you run the notebook**, top to bottom (line numbers refer to the exported script [`diverse_group_relative_policy_optimization_(dgrpo).py`](diverse_group_relative_policy_optimization_%28dgrpo%29.py)):
+
+1. **Install** Unsloth, vLLM, Pillow, Transformers and TRL at commit `e95f9fb` (first code cell; [.py:120](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L120)).
+2. **Patch TRL** with Unsloth's `PatchFastRL("GRPO", FastLanguageModel)` for faster generation and training ([.py:152](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L152)).
+3. **Load the policy:** `Qwen/Qwen2.5-3B-Instruct` in 4-bit with vLLM fast inference, then attach LoRA adapters (r = 64, α = 64) on all attention and MLP projections ([.py:166](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L166)).
+4. **Load GSM8K** (`openai/gsm8k`, `main`, train split). Each question goes in a chat with a system prompt that asks for `<reasoning>…</reasoning><answer>…</answer>`. The ground truth is the number after `####` ([.py:219](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L219)).
+5. **Define the rewards** `correctness` (2.0 for an exact string match), `int` (0.5 if the answer is all digits), `strict_format`, `soft_format` and `xmlcount` ([.py:262](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L262)). They come from [William Brown's GRPO demo](https://gist.github.com/willccbb/4676755236bb08cab5f4e54a0475d6fb).
+6. **Build the full GRPO trainer** (2,000 steps). Its `trainer.train()` call is commented out ([.py:328](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L328)).
+7. **Define DGRPO Method 1** (`get_token_probabilities`, `dgrpo_reward_func`) and a DGRPO trainer, also not trained ([.py:477](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L477)).
+8. **Make a 50-example subset** (`random.seed(42)`) and a 50-step config ([.py:596](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L596)).
+9. **Run the comparison.** `train_grpo()` and `train_dgrpo()` each load a fresh model, train 50 steps, log to Weights & Biases, and save the LoRA adapter. `plot_comparison()` then plots the logs, and `test_models()` answers one GSM8K question with each adapter ([.py:708](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L708)). In the saved notebook, training and plotting ran; `test_models()` did not.
+10. **Turn the saved outputs into results** with `uv run scripts/build_readme_assets.py`:
+
+```mermaid
+flowchart LR
+    NB["notebook .ipynb<br/>saved cell outputs"] --> P1["parse_notebook<br/>TRL tables · samples · versions"]
+    P1 --> P2["summarize<br/>statistics + markdown"]
+    P2 --> R["results/pilot_50_steps/<br/>CSV · JSON · MD"]
+    P2 --> P3["plots"] --> A1["assets/pilot_*.png"]
+    P2 --> P4["summary_images"] --> A2["assets/dgrpo_x_summary.png<br/>assets/dgrpo_poster.pdf / .png"]
+    P2 --> P5["readme_splice"] --> RM["README.md generated blocks"]
+```
+
+## Results: pilot run
+
+**Setup.**
+- Two runs, identical except for the correctness reward:
+  - GRPO: `correctness_reward_func`
+  - DGRPO: `dgrpo_reward_func` (Method 1)
+- Both use Qwen2.5-3B-Instruct (4-bit, LoRA r = 64), the same 50 GSM8K *training* questions (same subset seed and trainer seed), 50 steps of one question × 8 completions, learning rate 5e-6, and one seed.
+- The table and figures are computed from the TRL log tables saved in the notebook (raw CSVs in [`results/pilot_50_steps/`](results/pilot_50_steps/)).
+- Each training step is one prompt, so "steps with ≥1 correct completion" is the share of prompts on which at least one of the 8 sampled answers was correct.
+
+<!-- BEGIN:pilot_table -->
+| Metric (mean ± SD over 50 training steps, 1 seed, GSM8K train prompts) | GRPO | DGRPO (Method 1) | DGRPO − GRPO, paired per step (bootstrap 95% CI) |
+|---|---|---|---|
+| Steps with ≥1 exact-match-correct completion (of 8) | 20/50 = 40% (95% CI 28%–54%) | 19/50 = 38% (95% CI 26%–52%) | -2 pp (95% CI -14 to +10 pp) |
+| Exact-match-correct completions per step (of 8), mean ± SD (total) | 0.72 ± 1.28 (36/400) | 0.84 ± 1.48 (42/400)¹ | +0.12 (95% CI -0.22 to +0.46) |
+| Format reward per step (xmlcount + soft + strict + int) | -0.230 ± 0.241 | -0.202 ± 0.235 | +0.028 (95% CI -0.007 to +0.064) |
+| Completion length (tokens, group mean) | 247.5 ± 77.9 | 246.2 ± 78.9 | -1.3 (95% CI -9.6 to +7.4) |
+| KL divergence to the reference model | 0.0028 ± 0.0047 | 0.0024 ± 0.0028 | -0.0004 (95% CI -0.0020 to +0.0009) |
+| Total reward per step (what each run optimised) | -0.050 ± 0.484 | 0.017 ± 0.549 | not comparable: DGRPO's includes the bonus |
+| Rarity bonus per completion on steps with ≥1 correct | n/a | 0.023 | n/a |
+| Steps where `soft_format` / `strict_format` reward was non-zero | 0/50, 0/50 | 0/50, 0/50 | both never fired |
+| Wall-clock for 50 steps, 1× NVIDIA A100-SXM4-40GB | 08:36 | 08:18 |  |
+
+¹ DGRPO logs exact-match reward and bonus as one number, so its correct count is inferred as ⌊4 × logged value⌋ (exact while the summed bonus at a step is below 4). Check: every inferred count is ≤ the number of all-digit answers that `int_reward_func` logged at that step; this passes on all 50 steps. The first 2 steps logged identical metrics in both runs, consistent with both runs seeing the same prompts in the same order (the pairing assumption behind the last column).
+<!-- END:pilot_table -->
+
+![Per-step training curves for GRPO and DGRPO](assets/pilot_training_curves.png)
+
+*Per-step training curves. Faint lines are raw per-step values; bold lines are 10-step trailing means. All four metrics mean the same thing in both runs.*
+
+![Share of steps with a correct completion, and how strict the exact-match reward is](assets/pilot_correctness.png)
+
+*Left: share of training steps with at least one exact-match-correct completion (Wilson 95% CI). Right: the GRPO run's 50 logged answers scored by the training reward (exact string match) and by a last-number check.*
+
+**Where DGRPO did better, worse or the same, in plain words.**
+- **Accuracy:** the same, within noise. The share of questions with at least one correct answer, and the number of correct answers per question, differ by amounts whose confidence intervals include zero.
+- **Format, answer length and drift from the original model (KL):** the same, within noise.
+- **Total reward:** DGRPO's is higher, but only because it includes the bonus. This is not evidence that DGRPO is better.
+- **Diversity:** unknown. It was not measured.
+
+**Caveats.**
+- One seed, 50 steps and training questions only. These are training-time statistics, not an evaluation.
+- The intervals resample training steps as if independent, which ignores autocorrelation within a run.
+- The exact-match reward rarely fires, so both runs got a weak learning signal, and the rarity bonus (which only applies to correct answers) rarely had anything to act on.
+
+### Concrete examples: model inputs, outputs and ground truth
+
+<!-- BEGIN:pilot_examples -->
+At every step the GRPO run printed the first of its 8 completions (50 samples); the DGRPO run printed none. The notebook's exact-match reward counted **4/50** of them correct. A lenient check (the last number in the answer equals the ground truth, the idea behind lm-evaluation-harness's GSM8K `flexible-extract`) counts **41/50**.
+
+**Counted correct (exact match)** (step 22)
+
+- **Question:** Michael has 36 pets. 25% of them are dogs, 50% are cats, and the rest are bunnies. How many bunnies does he have?
+- **Ground truth:** `9`
+- **Extracted answer:** `9`, ✅ reward 2.0
+
+<details><summary>Full model response</summary>
+
+```text
+<reasoning>
+To find out how many bunnies Michael has, first calculate the number of dogs and cats, and then subtract those from the total number of pets. 
+
+Given that 25% of his pets are dogs and 50% are cats, the percentage of bunnies is the remainder of the 100% - (25% + 50%). First, we calculate the number of dogs and cats:
+
+- The number of dogs = 25% of 36 = 0.25 * 36
+- The number of cats = 50% of 36 = 0.50 * 36
+
+The number of bunnies is then calculated as:
+
+- Number of bunnies = Total pets - Number of dogs - Number of cats
+
+<answer>
+Let's calculate the number of dogs and cats first:
+- Number of dogs = 0.25 * 36 = 9
+- Number of cats = 0.50 * 36 = 18
+
+So, the number of bunnies is:
+- Number of bunnies = 36 - 9 - 18 = 9
+
+Therefore, Michael has 9 bunnies.
+</answer>
+<reasoning>
+To find out how many bunnies Michael has, first calculate the number of dogs and cats, and then subtract those from the total number of pets.
+
+Given that 25% of his pets are dogs and 50% are cats, the percentage of bunnies is the remainder of the 100% - (25% + 50%). First, we calculate the number of dogs and cats:
+
+- The number of dogs = 25% of 36 = 0.25 * 36 = 9
+- The number of cats = 50% of 36 = 0.50 * 36 = 18
+
+The number of bunnies is then calculated as:
+
+- Number of bunnies = Total pets - Number of dogs - Number of cats
+- Number of bunnies = 36 - 9 - 18 = 9
+
+Therefore, Michael has 9 bunnies.
+</reasoning>
+<answer>9</answer>
+```
+
+</details>
+
+**Correct answer, counted wrong (exact match fails, last number matches)** (step 2)
+
+- **Question:** Every hour past noon shadows from a building stretch an extra 5 feet, starting at zero at noon. How long are the shadows from the building 6 hours past noon in inches?
+- **Ground truth:** `360`
+- **Extracted answer:** `The shadows from the building 6 hours past noon are 360 inches long.`, ❌ reward 0.0
+
+<details><summary>Full model response</summary>
+
+```text
+<reasoning>
+At noon, the shadows from the building start stretching, gaining 5 feet of length every hour past noon. By 6 hours past noon, shadows would have stretched for 6 hours. Since each hour they stretch an extra 5 feet, for 6 hours, they would have stretched 6 * 5 feet = 30 feet. Since the question asks for the length of the shadows in inches, we convert the 30 feet to inches. Knowing that one foot equals 12 inches, 30 feet * 12 inches/foot = 360 inches.
+
+</reasoning>
+<answer>
+The shadows from the building 6 hours past noon are 360 inches long. </answer>
+```
+
+</details>
+
+**Wrong answer, counted wrong** (step 5)
+
+- **Question:** Barry stands on his head for 10 minutes at a time, but then he must sit for 5 minutes before he can take another turn standing on his head. How many turns can Barry take standing on his head during a single 2-hour period?
+- **Ground truth:** `8`
+- **Extracted answer:** `Barry can take 8 turns standing on his head during a single 2-hour period.`, ❌ reward 0.0
+
+<details><summary>Full model response</summary>
+
+```text
+<reasoning>
+Barry's cycle consists of 10 minutes standing on his head followed by 5 minutes resting. This forms a 15-minute cycle (10 + 5). We need to determine how many complete 15-minute cycles can fit into a 2-hour (120-minute) period. We can find how many of these cycles can occur during the 2-hour session by dividing the total time by the length of one cycle. 
+
+\[
+\text{Number of cycles} = \frac{\text{Total time available (in minutes)}}{\text{Duration of one cycle (in minutes)}}
+\]
+\[
+\text{Number of cycles} = \frac{120 \text{ minutes}}{15 \text{ minutes/cycle}}
+\]
+\[
+\text{Number of cycles} = 8
+\]
+Since a complete cycle of 10 minutes standing and 5 minutes resting indicates one turn standing on his head, Barry gets 8 turns standing on his head during a 2-hour period.
+
+</reasoning>
+
+<answer>
+Barry can take 8 turns standing on his head during a single 2-hour period. </answer>
+```
+
+</details>
+
+<details><summary>All logged samples</summary>
+
+| Step | Ground truth | Extracted answer (truncated) | Exact match | Last-number match |
+|---|---|---|---|---|
+| 1 | 584 | First, calculating the total omelets based on ticket sales and given … | ❌ | ✅ |
+| 2 | 360 | The shadows from the building 6 hours past noon are 360 inches long. | ❌ | ✅ |
+| 3 | 4 | The calculation is 20 - 16 = 4 washers. Therefore, there will be 4 wa… | ❌ | ✅ |
+| 4 | 30 | Kendra received $30$ in change after her purchases. | ❌ | ✅ |
+| 5 | 8 | Barry can take 8 turns standing on his head during a single 2-hour pe… | ❌ | ❌ |
+| 6 | 130 | $130 | ❌ | ✅ |
+| 7 | 25 | The length of the tails in the third generation is 25 cm. | ❌ | ✅ |
+| 8 | 96 | <reasoning> Let's break down the problem step by step. We know that M… | ❌ | ✅ |
+| 9 | 10 | Purple Valley has 10 skirts. | ❌ | ✅ |
+| 10 | 25 | Jimmy will get $25 in change. | ❌ | ✅ |
+| 11 | 600 | 600 cats remained on the island after the rescue mission. | ❌ | ✅ |
+| 12 | 14 | Ines had $14 left after purchasing the peaches. | ❌ | ✅ |
+| 13 | 30 | The amount that goes to the contingency fund is $30. | ❌ | ✅ |
+| 14 | 450 | Overall, Grant and Kelvin have 450 vacations and classes together: \[… | ❌ | ✅ |
+| 15 | 216 | First, calculate the number of red balls: \[ \frac{1}{4} \times 360 =… | ❌ | ✅ |
+| 16 | 7 | Julie bought a total of 7 pounds of lettuce. | ❌ | ✅ |
+| 17 | 36 | 10 × $4 for the ice cream = $40 4 × $1 for the frozen yogurt = $4 Dif… | ❌ | ✅ |
+| 18 | 40 | $40 | ❌ | ✅ |
+| 19 | 260 | Fern pays a total of $260. | ❌ | ✅ |
+| 20 | 5950 | They made a profit of $5950. | ❌ | ✅ |
+| 21 | 24 | 24 rotten apples in the orchard did not smell. | ❌ | ✅ |
+| 22 | 9 | 9 | ✅ | ✅ |
+| 23 | 1500 | Johnny makes $550 in a week. | ❌ | ❌ |
+| 24 | 65 | Giselle now has 65 doves. | ❌ | ✅ |
+| 25 | 6 | John paid a total of $6.0. | ❌ | ✅ |
+| 26 | 26 | 26 | ✅ | ✅ |
+| 27 | 3982 | Based on the calculation, the future value of Joseph's investment aft… | ❌ | ❌ |
+| 28 | 3 | 2 | ❌ | ❌ |
+| 29 | 5 | 5 kids were on both the tubing and rafting excursions. | ❌ | ✅ |
+| 30 | 245 | 205 | ❌ | ❌ |
+| 31 | 160 | Total pages in the stack of books: \[ 12\ \text{inches} \times 80\ \t… | ❌ | ✅ |
+| 32 | 100 | The fox would make a distance of 100 kilometers in 120 minutes. | ❌ | ❌ |
+| 33 | 1500 | 1500 | ✅ | ✅ |
+| 34 | 9 | The total amount John pays is 15 cans * $0.60/can = $9.00. | ❌ | ✅ |
+| 35 | 9 | Cristine has 9 lemons left. | ❌ | ✅ |
+| 36 | 16 | 16 throwing stars | ❌ | ✅ |
+| 37 | 407 | Remi drinks a total of 355 ounces of water in 7 days considering his … | ❌ | ❌ |
+| 38 | 2 | 2 hours | ❌ | ✅ |
+| 39 | 20 | Geoffrey has €90 left after his purchase. | ❌ | ❌ |
+| 40 | 4 | 5 + 8 + 7 = 20 Therefore, \( x = 24 - 20 = 4 \). The number of studen… | ❌ | ✅ |
+| 41 | 1 | TreShawn's mom needs to order 1 pizza. | ❌ | ✅ |
+| 42 | 9 | 9 minutes | ❌ | ✅ |
+| 43 | 10 | 10 | ✅ | ✅ |
+| 44 | 20 | First, we calculate the number of artichokes Hakeem can buy: \[ \text… | ❌ | ✅ |
+| 45 | 700 | The salad dressing weighs 700 grams. | ❌ | ✅ |
+| 46 | 300 | Jenny makes a profit of $300.00 after factoring in expenses. | ❌ | ✅ |
+| 47 | 10 | With the new budget, they can buy 10 softballs. | ❌ | ✅ |
+| 48 | 75 | 83 | ❌ | ❌ |
+| 49 | 3 | Macey needs to save for 3 more weeks to buy the shirt. | ❌ | ✅ |
+| 50 | 12 | The total amount of money received is $12.00. | ❌ | ✅ |
+
+</details>
+<!-- END:pilot_examples -->
+
+## Novelty and related work
+
+**What this repo adds (narrow claim).** Two concrete ways to put the rarity of *correct* completions into GRPO's reward:
+- Method 1: a ratio of mean token probability to the group mean, as an additive bonus
+- Method 2: embedding cosine similarity mixed in with a weight λ
+
+The write-up and implementation date from March 2025 (pilot run 2025-03-23). Neither method has been shown to work yet.
+
+**Closely related work, mostly later and with full experiments:**
+
+| Work | How it rewards rare or diverse correct solutions | Relation to DGRPO |
+|---|---|---|
+| [Rewarding the Unlikely (He, Fried & Welleck, 2025; EMNLP 2025)](https://arxiv.org/abs/2506.02355) | Multiplies the reward of each sample by 1 − β<sub>rank</sub>·(G − rank)/G, ranking samples by probability under π<sub>old</sub>. Improves pass@N in theorem proving. | Closest to Method 1. Rank-based and multiplicative, where Method 1 is ratio-based and additive. |
+| [DRA-GRPO (Chen et al., 2025)](https://arxiv.org/abs/2505.09655) | Divides each reward by 1 + its summed cosine similarity to the rest of the group (jina-embeddings-v2-small-en; graph-cut submodular mutual information). | Closest to Method 2 (embedding similarity before GRPO normalisation). |
+| [DARLING (Li et al., 2025; Meta FAIR)](https://arxiv.org/abs/2509.02534) | Multiplies the quality reward by a diversity score from a learned semantic partition of the rollouts. | Same goal; a learned diversity measure instead of embeddings or probabilities. |
+| [DQO (Chen et al., 2025)](https://arxiv.org/abs/2509.04784) | Scores a group's diversity as the determinant of an embedding kernel matrix (a determinantal point process) and optimises it with quality. | Same goal; a set-level diversity term. |
+| [Yue et al., 2025](https://arxiv.org/abs/2504.13837) | Analysis, not a method: RL-trained models lose to their base models at large-k pass@k. | Motivation. |
+
+**Name clash.** The acronym "DGRPO" is also used by unrelated methods: "Dual-Granularity Reasoning-Aware Policy Optimization" in [Optimus-3](https://arxiv.org/abs/2506.10357) and "Difficulty-aware GRPO" in [Thinking With Videos](https://arxiv.org/abs/2508.04416).
+
+**Built on.**
+- [Adam Lucek's GRPO-Training notebook](https://github.com/ALucek/GRPO-Training): the GRPO explainer and the training setup that the first half of the notebook adapts.
+- [Unsloth's GRPO guide](https://unsloth.ai/docs/basics/reasoning-grpo-and-rl).
+- [William Brown's GRPO demo](https://gist.github.com/willccbb/4676755236bb08cab5f4e54a0475d6fb): the dataset preparation and the five reward functions.
+- [TRL's GRPOTrainer](https://huggingface.co/docs/trl/main/en/grpo_trainer). Today's TRL defaults differ from the pinned commit.
+
+## Features
+
+- **GRPO training** on GSM8K math word problems with Qwen2.5-3B-Instruct: TRL `GRPOTrainer`, Unsloth 4-bit LoRA, vLLM generation and five rule-based reward functions.
+- **DGRPO Method 1**, a drop-in TRL reward function that adds a rarity bonus to correct completions.
+- **Side-by-side comparison tools:** a 50-example quick-test configuration, `train_grpo()` / `train_dgrpo()` on fresh model copies, `plot_comparison()` and a single-question `test_models()`.
+- **The paper** (LaTeX sources + PDF) with the math for GRPO and both DGRPO methods.
+- **Reproducible reporting:** one command parses the notebook's saved logs into CSV/JSON results, figures, the X/Twitter card, the poster and the generated README blocks, with unit tests.
+
+## Technologies
+
+| Component | Used for | Link |
+|---|---|---|
+| Qwen2.5-3B-Instruct | policy model (3.09B parameters) | [model card](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) · [report](https://arxiv.org/abs/2412.15115) |
+| GSM8K | grade-school math word problems (7,473 train / 1,319 test) | [dataset](https://huggingface.co/datasets/openai/gsm8k) · [paper](https://arxiv.org/abs/2110.14168) |
+| TRL `GRPOTrainer` (pinned commit) | GRPO training loop | [source at `e95f9fb`](https://github.com/huggingface/trl/blob/e95f9fb74a3c3647b86f251b7e230ec51c64b72b/trl/trainer/grpo_trainer.py) |
+| Unsloth | 4-bit loading, LoRA, faster GRPO | [repo](https://github.com/unslothai/unsloth) |
+| vLLM | fast sampling of the 8 completions | [repo](https://github.com/vllm-project/vllm) · [paper](https://arxiv.org/abs/2309.06180) |
+| LoRA / QLoRA (bitsandbytes NF4) | parameter-efficient fine-tuning of a 4-bit model | [LoRA](https://arxiv.org/abs/2106.09685) · [QLoRA](https://arxiv.org/abs/2305.14314) |
+| Transformers, PyTorch, Datasets | model and data plumbing | [Transformers](https://github.com/huggingface/transformers) · [PyTorch](https://pytorch.org) |
+| Weights & Biases | training logs | [wandb.ai](https://wandb.ai) |
+| matplotlib, uv, pytest | figures, script runner, tests | [matplotlib](https://matplotlib.org) · [uv](https://docs.astral.sh/uv/) · [pytest](https://pytest.org) |
+
+## Installation and usage
+
+### Train (GPU required)
+
+The notebook targets Google Colab; the pilot ran on one A100 40 GB.
+
+1. Open [`Diverse_Group_Relative_Policy_Optimization_(DGRPO).ipynb`](Diverse_Group_Relative_Policy_Optimization_%28DGRPO%29.ipynb) in Colab: **File → Open notebook → GitHub**, then paste this repo's URL.
+2. Choose a GPU runtime.
+3. Run the cells top to bottom. The first code cell installs the dependencies.
+4. The training config logs to Weights & Biases (`report_to = "wandb"`), so log in when prompted or set `WANDB_API_KEY`.
+5. Outputs are written under `/content/drive/MyDrive/grpo_model/`, but the `drive.mount()` cell is commented out ([.py:387](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L387)). Mount Drive first, or the checkpoints stay on the temporary Colab disk.
+
+To run locally you need Linux and an NVIDIA GPU (vLLM requirement):
+
+```powershell
+uv venv
+```
+
+```powershell
+uv pip install -r requirements.txt jupyter
+```
+
+`requirements.txt` pins only TRL. The [environment table](#environment-of-the-pilot-run) lists the versions the pilot actually ran with.
+
+**Configuration.** Copy `.envtemplate` to `.env` and fill in `WANDB_API_KEY` and `HUGGINGFACE_TOKEN`. The notebook does not read `.env` itself; export the variables or log in with the `wandb` and `hf` CLIs. Never commit `.env`.
+
+### Regenerate the results, figures and README blocks (no GPU)
+
+```powershell
+uv run scripts/build_readme_assets.py
+```
+
+This reads the notebook's saved outputs and rewrites:
+- `results/pilot_50_steps/` (per-step CSVs, `summary.json`, `examples.json`, markdown blocks)
+- `assets/` (figures, X card, poster)
+- the four generated blocks in this README
+
+Running it twice produces no diff.
+
+### Run the tests
+
+```powershell
+uv run --with pytest --with matplotlib pytest tests -q
+```
+
+## Reproducibility
+
+### Environment of the pilot run
+
+<!-- BEGIN:environment -->
+| Item | Value from the run log |
+|---|---|
+| Run date (W&B run id) | 2025-03-23 |
+| GPU | NVIDIA A100-SXM4-40GB (39.557 GB visible) |
+| Unsloth | 2025.3.18 |
+| TRL | 0.15.0.dev0 (commit `e95f9fb`) |
+| Transformers | 4.49.0 |
+| vLLM | 0.8.1 |
+| PyTorch | 2.6.0+cu124 |
+| CUDA toolkit | 12.4 |
+| Weights & Biases | 0.19.8 |
+| Weights served by vLLM | `unsloth/qwen2.5-3b-instruct-unsloth-bnb-4bit` |
+| Trainable LoRA parameters | 119,734,272 |
+| Training examples per run | 50 |
+<!-- END:environment -->
+
+### Hyperparameters
+
+Values are from the notebook ([.py:328](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L328) for the full run, [.py:626](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L626) for the pilot).
+
+| Setting | Pilot (both runs) | Full config (never run) |
+|---|---|---|
+| Training examples / steps | 50 random GSM8K train questions (`random.seed(42)`) / 50 | all 7,473 / 2,000 |
+| Completions per question (G) | 8 | 8 |
+| Prompts per step × gradient accumulation | 1 × 1 | 1 × 1 |
+| Max prompt / completion length | 256 / 512 tokens | 256 / 512 tokens |
+| Optimiser | AdamW 8-bit, lr 5e-6, β = (0.9, 0.99), weight decay 0.1, cosine schedule, 10% warm-up, grad-norm clip 0.1 | same |
+| KL coefficient β | 0.04 (TRL default at `e95f9fb`) | same |
+| LoRA | r = 64, α = 64, on q/k/v/o/gate/up/down projections, `random_state = 3407` | same |
+| Precision | 4-bit base weights, bf16 compute when supported | same |
+| DGRPO bonus weight α | 0.5 (hard-coded) | 0.5 |
+| Checkpoints | every 10 steps | every 250 steps |
+
+### Known issues
+
+- **Exact-match correctness** ([.py:273](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L273)) rejects correct answers written as a sentence (see the examples above).
+- **`soft_format` / `strict_format`** ([.py:284](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L284)) call `re.match` without `re.DOTALL`, so `.` cannot cross the newlines inside `<reasoning>` ([Python docs](https://docs.python.org/3/library/re.html#re.DOTALL)).
+- **DGRPO token probabilities** are computed on the completion without the prompt, and twice per correct completion ([.py:540](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L540) and [.py:555](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L555)).
+- **The DGRPO reward is a `lambda`**, so TRL logs its column as a blank name (`rewards/`). The parser renames it to `rewards/dgrpo_reward_func`.
+- **`plot_comparison()` reads `reward/mean`**, but TRL logs `reward` ([.py:861](diverse_group_relative_policy_optimization_%28dgrpo%29.py#L861)). The reward panel is therefore skipped and the "final reward" bar is 0. The notebook's own plot shows loss, learning rate and that bar; use `assets/pilot_training_curves.png` instead.
+- **`test_models()`** was never run. It answers one question per model, which would not be an evaluation anyway.
+- **Google Drive saving:** the mount cell is commented out (see [Installation](#installation-and-usage)).
+- **The Colab link** in the notebook header is not publicly accessible; open the notebook from GitHub instead.
+- **Paper inconsistencies:**
+  - It credits GRPO to DeepSeek-R1. GRPO was introduced in [DeepSeekMath](https://arxiv.org/abs/2402.03300).
+  - Its only bibliography entry mixes DeepSeek-R1's title and arXiv ID with DeepSeekMath's authors and year.
+  - Method 1 writes A<sub>i</sub> = r<sub>i</sub> − μ<sub>r</sub> (no std), unlike the Background section and TRL.
+  - The abstract says "tokens" where the code rewards whole completions.
+  - Method 1's heading block repeats `\maketitle`.
+
+## Repository structure
+
+```text
+.
+├── Diverse_Group_Relative_Policy_Optimization_(DGRPO).ipynb  # Colab notebook with the saved pilot-run outputs
+├── diverse_group_relative_policy_optimization_(dgrpo).py      # the same notebook exported as a script
+├── Diverse_Group_Relative_Policy_Optimization_(DGRPO).pdf     # the paper
+├── paper/                       # LaTeX sources of the paper (paper.tex, references.bib, arxiv.sty)
+├── scripts/
+│   ├── build_readme_assets.py   # one command: notebook outputs -> results, figures, images, README blocks
+│   └── readme_assets/           # parse_notebook, summarize, plots, summary_images, readme_splice
+├── tests/                       # pytest tests for the asset builder
+├── results/pilot_50_steps/      # per-step TRL logs (CSV), summary.json, examples.json, generated markdown
+├── assets/                      # figures, X/Twitter card, poster (PNG + PDF)
+├── requirements.txt             # notebook dependencies (TRL pinned)
+└── .envtemplate                 # WANDB_API_KEY / HUGGINGFACE_TOKEN placeholders
+```
+
+## Paper
+
+Read [`Diverse_Group_Relative_Policy_Optimization_(DGRPO).pdf`](Diverse_Group_Relative_Policy_Optimization_%28DGRPO%29.pdf) for more details; the LaTeX sources are in [`paper/`](paper/). The paper describes the methods. It contains no experiments yet.
+
+## Glossary
+
+| Term | In plain words | Technically |
+|---|---|---|
+| Reinforcement learning (RL) | learning by trial and reward | optimising a policy to maximise expected reward from sampled actions |
+| Policy | the model being trained | π<sub>θ</sub>(o \| q), the LLM's distribution over outputs given a prompt |
+| GRPO | grade each answer against its siblings for the same question | policy-gradient method using group-normalised rewards as advantages, no value network ([Shao et al., 2024](https://arxiv.org/abs/2402.03300)) |
+| PPO | the standard RL recipe GRPO is derived from | clipped-ratio policy-gradient objective with a learned value baseline ([Schulman et al., 2017](https://arxiv.org/abs/1707.06347)) |
+| Advantage | how much better an answer was than expected | A<sub>i</sub>; here (r<sub>i</sub> − group mean)/group std |
+| KL divergence | how far the trained model drifted from the original | D<sub>KL</sub>(π<sub>θ</sub> ‖ π<sub>ref</sub>), penalised with weight β |
+| LoRA | train a small add-on instead of the whole model | low-rank update matrices on frozen weights ([Hu et al., 2021](https://arxiv.org/abs/2106.09685)) |
+| 4-bit quantization | store the model in less memory | NF4 weights with bf16 compute ([QLoRA](https://arxiv.org/abs/2305.14314)) |
+| vLLM | a fast text generator | inference engine with PagedAttention KV-cache management ([Kwon et al., 2023](https://arxiv.org/abs/2309.06180)) |
+| GSM8K | school math word problems with numeric answers | 8.5K problems, 7,473 train / 1,319 test ([Cobbe et al., 2021](https://arxiv.org/abs/2110.14168)) |
+| pass@k | chance that at least one of k tries is right | unbiased estimator 1 − C(n−c, k)/C(n, k) from n ≥ k samples with c correct ([Chen et al., 2021](https://arxiv.org/abs/2107.03374)) |
+| Embedding / cosine similarity | turn text into a vector; compare directions | v = Embed(s); cos(v<sub>i</sub>, v<sub>j</sub>) = v<sub>i</sub>·v<sub>j</sub> / (‖v<sub>i</sub>‖‖v<sub>j</sub>‖) |
+| Wilson 95% CI | a range that likely contains the true success rate | score interval for a binomial proportion ([Wilson, 1927](https://doi.org/10.1080/01621459.1927.10502953); [Brown et al., 2001](https://doi.org/10.1214/ss/1009213286)) |
+| Paired bootstrap 95% CI | a range for "how much did DGRPO change things", from resampling steps | percentile interval of the mean per-step difference over 10,000 resamples |
 
 ## Disclaimer
 
-Work on progress
-
-## Summary
-
-The project includes:
-
-- Implements GRPO and DGRPO training algorithms with reward function implementations
-- Training examples on math reasoning tasks (GSM8K)
-- Comparative model evaluation tools
+Work in progress. The methods are proposals; the only experiment is a 50-step, single-seed pilot on training questions.
 
 ## To do
 
-- Fix saving to Google Drive
-- Double check code for errors
-- Fix broken plotting
-- Fix broken testing
-- Dedupe and refactor code
-- Benchmark on GSM8K and other datasets and compare original model, model trained using GRPO, and model trained using DGRPO
-- Implement cosine similarity method in code and benchmark it
-- Train bigger models
-- Fix broken formatting in paper
-- Add citation information
+- [ ] Fix saving to Google Drive
+- [ ] Double check code for errors
+- [ ] Fix broken plotting
+- [ ] Fix broken testing
+- [ ] Dedupe and refactor code
+- [ ] Benchmark on GSM8K and other datasets and compare original model, model trained using GRPO, and model trained using DGRPO
+- [ ] Implement cosine similarity method in code and benchmark it
+- [ ] Train bigger models
+- [ ] Fix broken formatting in paper
+- [ ] Add citation information
+- [ ] Fix the reward functions: add `re.DOTALL` to the format regexes and compare answers numerically instead of as exact strings
+- [ ] Compute DGRPO token probabilities conditioned on the prompt (π(o<sub>i</sub> | q)) and only once per completion
+- [ ] Measure diversity, not just accuracy: pass@k for large k on the GSM8K test split, number of distinct solution strategies, embedding dispersion of correct solutions
+- [ ] Run several seeds per method and report confidence intervals on held-out data
+- [ ] Fix the paper inconsistencies listed under [Known issues](#known-issues)
